@@ -12,7 +12,7 @@ Libor “Burny” Burian · 26 November 2026. Each row links to the original exp
 | Reference tree | Open Tree of Life synthetic tree restricted to our species (topology only) |
 | Rooted triplet | Three species (a, b, c) where the tree says a and b share a more recent ancestor than either does with c |
 | Triplet accuracy (TA) | Fraction of triplets where the representation also puts a and b closest. Chance = 1/3. Every branching point of the tree counts equally ("node-balanced") |
-| TA_within | TA over triplets whose 3 species are in the same coarse group (stratum, e.g. birds) and whose names share no head noun. **Primary metric** |
+| TA_within | TA over triplets from the same coarse group (e.g. birds), excluding the catch-all other stratum and requiring three distinct final name words. **Primary metric** |
 | Stratum | One of 13 coarse groups (mammals, birds, reptiles, amphibians, ray-finned fish, cartilaginous fish, insects, arachnids, crustaceans, molluscs, cnidarians, echinoderms, other) |
 | Max-T permutation test | Shuffles which species vector belongs to which tree leaf (within strata) and compares the best layer's TA with the best layer's TA under shuffling. This corrects for having tried 25 layers |
 | Cross-fitting | Choose the best layer on half of the families, measure on the other half, then swap. A split evaluation conditional on the panel and chosen analysis |

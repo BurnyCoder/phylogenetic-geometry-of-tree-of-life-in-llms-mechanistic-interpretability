@@ -89,6 +89,8 @@ H1 uses the layer maximum. Secondary and habitat rows report Holm-adjusted p-val
 - **Shape and ecology.** The leading principal components show broad groups. A late component separates aquatic from ground-foraging mammals and is associated with water foraging in held-out birds. Shared ancestry and water-related names remain possible explanations. The low-dimensional plots and graph-distance comparisons do not establish a nested tree-shaped manifold. [Visual record](reports/experiments/01-pca-shape/experiment.md) · [Held-out habitat study](reports/experiments/06-habitat-addendum/experiment.md)
 - **Names and probes.** At the same layer and on the same triples, scientific binomials yield lower accuracy than English common names. A supervised probe predicts tree distance across families, but a probe given only coarse group information plus noise scores higher across all pairs. Within groups, raw distances preserve more ordering than the probe on the same held-out pairs. [Name ablations](reports/experiments/05-ablations-stage4/experiment.md) · [Probe comparisons](reports/experiments/03-geometry-probes-stage2/experiment.md)
 
+- **Shape and scale.** Across the tested probe dimensions, the Euclidean probe had a higher mean held-out correlation than the Poincaré probe at every dimension they shared. In the Pythia training series, within-group accuracy dipped early and rose later. Some checkpoint labels yielded identical distances. [Probe-dimension sweep](results/qwen35_2b/SUMMARY.md#stage-4) · [Checkpoint measurements](results/RESULTS.md#stage-5--more-models-scale-and-training-dynamics)
+
 The table compares triplet accuracy (TA) at each network’s selected layer. The paired columns give 95% intervals for trained Qwen minus each control, resampling whole families or orders. [Statistical replay](results/scientific-verification/geometry.json)
 
 <!-- CONTROL-COMPARISONS:START -->
@@ -115,7 +117,9 @@ An interactive 3D version of the PCA view, with a layer slider and hover names, 
 
 ## What this study contributes
 
-A topology-based test on common names complements previous work on organism representations and masked mammal descriptions. It includes a comparison inside the same coarse group, spelling and popularity controls, held-out-family probe measurements, and a separate test of a discovery-axis prediction on new species. The study also tests interventions on coarse-class answers. [Literature](reports/literature-review.md) · [Independent claim and source register](reports/reviews/2026-11-26-claim-sources.md)
+Two earlier projects asked closely related questions. Cutinha found a slightly negative overall correlation between masked mammal descriptions and the mammal tree, with a positive association when common-name head nouns were left visible. García Durán compared organism-name representations across five kingdoms with a taxonomic reference. This study asks which relatives a model places together *within* familiar animal groups. [PhyloText Mammals](https://github.com/jadencutinha/phylotext-mammals/tree/354e3bf53d76bdafd7573815f61501b4a0c46503) · [Organism representation study](https://github.com/alexgarciaduran/llm_internal_representations/tree/86c3f3737e79bb4b5cd2b6a229ba6f062151831d) · [Behavioral taxonomy comparison](https://arxiv.org/abs/2406.11131)
+
+The study tests names against an induced phylogenetic topology. It includes a comparison inside the same coarse group, spelling and popularity controls, held-out-family probe measurements, and a separate test of a discovery-axis prediction on new species. The study also tests interventions on coarse-class answers. [Literature](reports/literature-review.md) · [Independent claim and source register](reports/reviews/2026-11-26-claim-sources.md)
 
 ## Method
 
@@ -158,7 +162,7 @@ flowchart LR
 
 ### Evaluation
 - **Primary metric (H1): TA_within.**
-  - Rooted-triplet accuracy on triplets (a, b | c) whose three species belong to the same eligible stratum and have distinct final name words.
+  - Rooted-triplet accuracy on triplets (a, b | c) whose three species belong to the same named stratum and have distinct final name words. The registered rule excludes the catch-all “other” stratum and gives zero weight to nodes without an eligible triple.
   - At most 200 triplets per tree node, with equal weight per eligible decision node. Chance is 1/3.
   - Tested with a max-T permutation over layers (species shuffled within strata), family-blocked cross-fitting for layer choice, and a family-block bootstrap CI.
   - H1 also requires positive paired lower confidence bounds against every required control.
@@ -315,6 +319,8 @@ logs/             timestamped run logs (prompts and outputs)
 - Interactive results site: https://burnycoder.github.io/phylogenetic-geometry-of-tree-of-life-in-llms-mechanistic-interpretability/
 
 ## Documentation
+
+The paper includes the original discovery projection, subgroup results, probe-dimension sweep and chronological checkpoint tables. The bibliography gives the primary sources for the related work and methods. [Paper](reports/paper.pdf) · [Bibliography](reports/references.bib) · [Full result tables](results/RESULTS.md)
 - [Literature review](reports/literature-review.md) · [State-of-the-art methods review](reports/state-of-the-art-review.md)
 - [Preregistration and deviations](reports/preregistration.md) · [Planned runs](reports/planned-runs.md) · [Plan](reports/plan.md) · [Progress](reports/progress.md)
 - [Experiments](reports/experiments/experiments.md) · [Learnings](reports/experiments/learnings.md) · [Reviews](reports/reviews/)

@@ -1154,6 +1154,43 @@
       "https://huggingface.co/datasets/BurnyCoder/phylogenetic-geometry-activations"
     ]
   },
+  "reports/references.bib": {
+    "role": "Manuscript bibliography",
+    "local": [
+      "reports/literature-review.md",
+      "reports/paper.typ"
+    ],
+    "web": [
+      "https://arxiv.org/abs/2405.14860",
+      "https://arxiv.org/abs/2505.18235",
+      "https://arxiv.org/abs/2605.05115",
+      "https://arxiv.org/abs/2406.01506",
+      "https://arxiv.org/abs/2310.02207",
+      "https://arxiv.org/abs/2605.23821",
+      "https://aclanthology.org/N19-1419/",
+      "https://arxiv.org/abs/1705.08039",
+      "https://arxiv.org/abs/1904.02239",
+      "https://arxiv.org/abs/2406.11131",
+      "https://arxiv.org/abs/2401.11374",
+      "https://arxiv.org/abs/2410.22590",
+      "https://proceedings.mlr.press/v202/biderman23a.html",
+      "https://aclanthology.org/D14-1162/",
+      "https://arxiv.org/abs/2108.02497",
+      "https://aclanthology.org/D19-1275/",
+      "https://arxiv.org/abs/2106.02997",
+      "https://doi.org/10.1093/molbev/msac174",
+      "https://doi.org/10.1890/13-1917.1",
+      "https://doi.org/10.1073/pnas.1423041112",
+      "https://doi.org/10.1016/0025-5564(81)90043-2",
+      "https://doi.org/10.1093/oxfordjournals.molbev.a040454",
+      "https://doi.org/10.1086/284325",
+      "https://www.goodfire.com/research/phylogeny-manifold",
+      "https://www.goodfire.com/research/neural-geometry",
+      "https://github.com/jadencutinha/phylotext-mammals/tree/354e3bf53d76bdafd7573815f61501b4a0c46503",
+      "https://github.com/alexgarciaduran/llm_internal_representations/tree/86c3f3737e79bb4b5cd2b6a229ba6f062151831d",
+      "https://huggingface.co/Qwen/Qwen3.5-2B/tree/15852e8c16360a2fea060d615a32b45270f8a8fc"
+    ]
+  },
   "reports/reviews/2026-11-20-fact-check-literature.md": {
     "role": "Historical document, superseded conclusions",
     "local": [
@@ -4008,6 +4045,17 @@
     ]
   },
   "src/phylogeo/verification/graph.py": {
+    "role": "Implementation, regression check or operating instructions",
+    "local": [
+      "docs/pipeline.md",
+      "uv.lock",
+      "reports/reviews/2026-11-26-scientific-audit.md"
+    ],
+    "web": [
+      "https://huggingface.co/datasets/BurnyCoder/phylogenetic-geometry-activations"
+    ]
+  },
+  "src/phylogeo/verification/manuscript_tables.py": {
     "role": "Implementation, regression check or operating instructions",
     "local": [
       "docs/pipeline.md",

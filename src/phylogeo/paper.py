@@ -5,7 +5,9 @@ import subprocess
 from pathlib import Path
 
 from phylogeo.config import REPO_ROOT
-from phylogeo.verification.publication import neighbor_examples, section_texts, src
+from phylogeo.verification.manuscript_tables import (behavior_diagnostics, discovery_and_groups, perturbation_table,
+                                                    readout_and_probes)
+from phylogeo.verification.publication import neighbor_examples, scale_table, section_texts, src
 
 REPORTS = REPO_ROOT / "reports"
 
@@ -85,13 +87,13 @@ def build_paper() -> Path:
 #set table(inset: (x: 3pt, y: 3pt), stroke: 0.45pt + rgb("#b4c3ce"))
 #show figure.caption: set text(size: 8.8pt)
 #align(center)[#text(size: 19pt, weight: "bold")[Phylogenetic geometry of animal names in language models]
-#linebreak() Libor “Burny” Burian · 26 November 2026]
+#linebreak() Libor “Burny” Burian · 1 December 2026]
 """
     readout = (
         "Wikidata and English Wikipedia supplied candidates, common names and sitelinks. Selection used broad taxonomic groups and a family cap. "
         "Open Tree supplied the induced topology. NCBI-first ranks, with Open Tree fallback, annotate the tips. "
         "A deep sister pair can have a longer edge-count path than a shallow outgroup, so the shared ancestor determines the correct pair on each resolved triple. "
-        + src("Frozen panel", "data/species.csv") + " " + src("Selection and amendments", "reports/preregistration.md") + "\n\n"
+        + "[Open Tree of Life](https://tree.opentreeoflife.org/about/open-tree-of-life) " + src("Frozen panel", "data/species.csv") + " " + src("Selection and amendments", "reports/preregistration.md") + "\n\n"
         "The archived Qwen runs used its text decoder in chat format. Token offsets located each name in several sentence frames. "
         "The last name token supplied the primary readout. The embedding layer can already encode a shared final token. "
         "Untrained networks, spelling, the input embedding, token count and sitelinks are the primary controls. Static GloVe embeddings and a rank oracle provide additional comparisons. "
@@ -100,11 +102,19 @@ def build_paper() -> Path:
         "Modell et al. describe conditions under which distances along a manifold recover conceptual distances. Work on lexical hierarchies and co-occurrence gives a competing explanation for a tree-like arrangement of names. "
         "[Goodfire](https://www.goodfire.com/research/phylogeny-manifold) · [Engels et al.](https://arxiv.org/abs/2405.14860) · "
         "[Modell et al.](https://arxiv.org/abs/2505.18235) · [Park et al.](https://arxiv.org/abs/2406.01506) · "
-        "[Nava and Wyart](https://arxiv.org/abs/2605.23821) · " + src("Literature review", "reports/literature-review.md"))
+        "[Nava and Wyart](https://arxiv.org/abs/2605.23821) · " + src("Literature review", "reports/literature-review.md") + "\n\n"
+        "Cutinha compared masked mammal descriptions with a mammalian phylogeny. The primary full-sample association was "
+        "slightly negative, and the correlation was positive when common-name head nouns remained visible. "
+        "García Durán compared organism representations across five kingdoms. Here the primary test compares three "
+        "different common names inside a single animal group. "
+        "[PhyloText Mammals](https://github.com/jadencutinha/phylotext-mammals/tree/354e3bf53d76bdafd7573815f61501b4a0c46503) · "
+        "[Organism representations](https://github.com/alexgarciaduran/llm_internal_representations/tree/86c3f3737e79bb4b5cd2b6a229ba6f062151831d)")
     probe_design = (
-        "The angular probe applies a learned linear map to PCA coordinates. A learned scale converts angular separation into predicted tree distance. "
-        "The loss combines squared distance error with a reconstruction term. Historical cross-validation assigned whole families to folds. Shuffled targets, random weights and a class-centroid-plus-noise input check different explanations for a good fit. "
-        "Within a stratum, probe and raw distances can be compared on the same held-out pairs. " + src("Probe implementation", "src/phylogeo/probes/flat.py") + " "
+        "For a centered PCA input x, the angular probe computes `z = W(x − b)`. The predicted scaled distance of a pair "
+        "is its angular separation, arccosine of the clamped cosine between projected vectors, times a positive learned factor. "
+        "Training minimizes squared error on unordered pairs plus a reconstruction penalty using the pseudoinverse of W. "
+        "Historical cross-validation assigned whole families to folds. Shuffled targets, random weights and a class-centroid-plus-noise input check different explanations for a good fit. "
+        "Within a stratum, probe and raw distances can be compared on the same held-out pairs. The separate tree-likeness diagnostic takes the largest Gromov delta across eight sampled base points and divides twice that value by the diameter. This is a sampled lower bound on the same statistic maximized over all base points. " + src("Probe implementation", "src/phylogeo/probes/flat.py") + " "
         + src("Fold design and limitations", "reports/experiments/03-geometry-probes-stage2/experiment.md") + "\n\n"
         "Raw text, per-dimension standardization and within-stratum centering yield estimates close to the main score on this panel. The token readout and common versus scientific name choice give larger changes. "
         "Species subsampling produces more variation than triplet resampling in the archived draws. The template runs record model-only scores. "
@@ -124,11 +134,12 @@ def build_paper() -> Path:
     pages = [
         preamble + prose("Abstract") + prose("Question and prior work") + prose("Registration and chronology")
         + figure("figures/architecture.png", "Data, model readouts, reference annotations and evaluation stages in the original experiment. The reanalysis starts with archived readouts.", 6.4),
-        prose("Methods") + prose("Hypothesis decisions"),
+        prose("Methods") + prose("Hypothesis decisions")
+        + figure("figures/viz/layers.png", "Within-group triplet accuracy by hidden-state index for trained and untrained networks. Index zero is the embedding output.", 6.8),
         prose("Primary geometry and control comparisons") + figure("figures/viz/h1.png", "Primary accuracy and paired family-block intervals. Each dot is a fixed-layer estimate.", 10),
         prose("Secondary hypotheses") + figure("figures/viz/secondary.png", "Trained and untrained estimates on the specified subsets. The spelling-neutral subset is exploratory.", 9),
-        prose("Interventions and behavior") + prose("Conflict stimuli")
-        + figure("figures/viz/causal.png", "The right panel measures post-edit donor prevalence. The missing paired transition outcomes prevent the registered comparison.", 7),
+        prose("Interventions and behavior") + prose("Observed task performance", behavior_diagnostics()) + prose("Conflict stimuli")
+        + figure("figures/viz/causal.png", "The right panel measures post-edit donor prevalence. The missing paired transition outcomes prevent the registered comparison.", 6.5),
         prose("Habitat on held-out species") + figure("figures/viz/habitat.png", "Fixed discovery axis projected onto held-out species. The marine comparison is concentrated in two orders.", 8)
         + prose("Exploratory geometry, probes and power"),
         prose("Ablations, sensitivity and model scale") + figure("figures/viz/scale.png", "Archived checkpoint trajectories. Final models differ in several characteristics. The audit identifies duplicate geometry in the scale series.", 7)
@@ -140,7 +151,12 @@ def build_paper() -> Path:
         + figure("figures/viz/sensitivity.png", "Variation across analysis choices in the archived sensitivity study.", 7.3),
         prose("Appendix and reproducibility") + figure("figures/viz/view_birds.png", "Bird examples from the archived PCA display. The camera angle was optimized for this view. The reference overlay uses the known topology.", 8)
         + figure("figures/months.png", "Calendar calibration. Months in calendar order, shown in a projection from the original run.", 5),
-        prose("Output examples", examples)
+        prose("Output examples", examples),
+        prose("Group estimates and the original habitat observation", discovery_and_groups())
+        + figure("figures/spot.png", "Discovery sample in the layer-21 PC1–PC2 plane. Each panel highlights one group in the same projection. The exploratory pattern prompted the later fixed-axis test on different species.", 9.5),
+        prose("Readout, name and probe comparisons", readout_and_probes()),
+        prose("Model scale and training checkpoints", scale_table()) + prose("Sensitivity across recorded draws", perturbation_table()),
+        '#set text(size: 9pt)\n#set par(leading: 0.44em)\n#set block(spacing: 0.6em)\n#bibliography("references.bib", full: true, style: "apa", title: [References])\n'
         + "\n#v(6pt)\n*AI statement.* Codex wrote the independent verification code and this revision of the paper to Libor Burian’s specification. The original implementation and manuscript attributed their drafting to Claude Code. Human cleanup and rewriting are in progress.\n",
     ]
     source = REPORTS / "paper.typ"
