@@ -20,8 +20,8 @@ def run():
     fam = np.where(df.family != "", df.family, df.genus)
     rows = {}
     with threadpool_limits(limits=1):
-        for path in sorted(RESULTS_DIR.glob("*/stage5/scale.json")):
-            old = read_json(path)
+        # The consolidated archive puts every checkpoint on the same nominal size scale.
+        for old in read_json(RESULTS_DIR / "stage5/summary.json")["runs"]:
             run = old["run"]
             d = distances(run, df.common_name)
             test = triplet_test(d, t, g, "maxT", n=199)

@@ -10,6 +10,7 @@
     "http_status": 200,
     "checked_at": "https://aclanthology.org/D14-1162/",
     "documents": [
+      "reports/references.bib",
       "reports/state-of-the-art-review.md"
     ]
   },
@@ -25,6 +26,7 @@
     "checked_at": "https://aclanthology.org/D19-1275/",
     "documents": [
       "reports/literature-review.md",
+      "reports/references.bib",
       "reports/reviews/2026-11-22-independent-audit.md",
       "reports/reviews/2026-11-26-claim-sources.md",
       "reports/reviews/2026-11-26-scientific-audit.md"
@@ -34,7 +36,15 @@
     "http_status": 200,
     "checked_at": "https://aclanthology.org/N19-1419/",
     "documents": [
-      "reports/literature-review.md"
+      "reports/literature-review.md",
+      "reports/references.bib"
+    ]
+  },
+  "https://arxiv.org/abs/1702.01417": {
+    "http_status": 200,
+    "checked_at": "https://arxiv.org/abs/1702.01417",
+    "documents": [
+      "reports/state-of-the-art-review.md"
     ]
   },
   "https://arxiv.org/abs/1705.08039": {
@@ -42,6 +52,7 @@
     "checked_at": "https://arxiv.org/abs/1705.08039",
     "documents": [
       "reports/literature-review.md",
+      "reports/references.bib",
       "reports/state-of-the-art-review.md"
     ]
   },
@@ -49,7 +60,8 @@
     "http_status": 200,
     "checked_at": "https://arxiv.org/abs/1904.02239",
     "documents": [
-      "README.md"
+      "README.md",
+      "reports/references.bib"
     ]
   },
   "https://arxiv.org/abs/2104.03869": {
@@ -66,9 +78,24 @@
     "documents": [
       "reports/experiments/04-causal-behavior-stage3/experiment.md",
       "reports/literature-review.md",
+      "reports/references.bib",
       "reports/reviews/2026-11-22-independent-audit.md",
       "reports/reviews/2026-11-26-claim-sources.md",
       "reports/reviews/2026-11-26-scientific-audit.md"
+    ]
+  },
+  "https://arxiv.org/abs/2108.02497": {
+    "http_status": 200,
+    "checked_at": "https://arxiv.org/abs/2108.02497",
+    "documents": [
+      "reports/references.bib"
+    ]
+  },
+  "https://arxiv.org/abs/2109.04404": {
+    "http_status": 200,
+    "checked_at": "https://arxiv.org/abs/2109.04404",
+    "documents": [
+      "reports/state-of-the-art-review.md"
     ]
   },
   "https://arxiv.org/abs/2210.01963": {
@@ -95,6 +122,7 @@
     "checked_at": "https://arxiv.org/abs/2310.02207",
     "documents": [
       "reports/literature-review.md",
+      "reports/references.bib",
       "reports/state-of-the-art-review.md"
     ]
   },
@@ -102,7 +130,8 @@
     "http_status": 200,
     "checked_at": "https://arxiv.org/abs/2401.11374",
     "documents": [
-      "reports/literature-review.md"
+      "reports/literature-review.md",
+      "reports/references.bib"
     ]
   },
   "https://arxiv.org/abs/2405.14860": {
@@ -111,7 +140,8 @@
     "documents": [
       "README.md",
       "reports/literature-review.md",
-      "reports/plan.md"
+      "reports/plan.md",
+      "reports/references.bib"
     ]
   },
   "https://arxiv.org/abs/2406.01506": {
@@ -121,12 +151,22 @@
       "README.md",
       "reports/literature-review.md",
       "reports/plan.md",
+      "reports/references.bib",
       "reports/reviews/2026-11-26-scientific-audit.md"
     ]
   },
   "https://arxiv.org/abs/2406.11131": {
     "http_status": 200,
     "checked_at": "https://arxiv.org/abs/2406.11131",
+    "documents": [
+      "README.md",
+      "reports/literature-review.md",
+      "reports/references.bib"
+    ]
+  },
+  "https://arxiv.org/abs/2408.05147": {
+    "http_status": 200,
+    "checked_at": "https://arxiv.org/abs/2408.05147",
     "documents": [
       "reports/literature-review.md"
     ]
@@ -149,7 +189,8 @@
     "http_status": 200,
     "checked_at": "https://arxiv.org/abs/2410.22590",
     "documents": [
-      "reports/literature-review.md"
+      "reports/literature-review.md",
+      "reports/references.bib"
     ]
   },
   "https://arxiv.org/abs/2505.18235": {
@@ -158,7 +199,8 @@
     "documents": [
       "README.md",
       "reports/literature-review.md",
-      "reports/plan.md"
+      "reports/plan.md",
+      "reports/references.bib"
     ]
   },
   "https://arxiv.org/abs/2505.23883": {
@@ -171,6 +213,13 @@
   "https://arxiv.org/abs/2510.02830": {
     "http_status": 200,
     "checked_at": "https://arxiv.org/abs/2510.02830",
+    "documents": [
+      "reports/literature-review.md"
+    ]
+  },
+  "https://arxiv.org/abs/2512.20926": {
+    "http_status": 200,
+    "checked_at": "https://arxiv.org/abs/2512.20926",
     "documents": [
       "reports/literature-review.md"
     ]
@@ -210,13 +259,21 @@
       "reports/literature-review.md"
     ]
   },
+  "https://arxiv.org/abs/2605.01148": {
+    "http_status": 200,
+    "checked_at": "https://arxiv.org/abs/2605.01148",
+    "documents": [
+      "reports/literature-review.md"
+    ]
+  },
   "https://arxiv.org/abs/2605.05115": {
     "http_status": 200,
     "checked_at": "https://arxiv.org/abs/2605.05115",
     "documents": [
       "reports/experiments/04-causal-behavior-stage3/experiment.md",
       "reports/literature-review.md",
-      "reports/plan.md"
+      "reports/plan.md",
+      "reports/references.bib"
     ]
   },
   "https://arxiv.org/abs/2605.23821": {
@@ -224,7 +281,8 @@
     "checked_at": "https://arxiv.org/abs/2605.23821",
     "documents": [
       "reports/literature-review.md",
-      "reports/plan.md"
+      "reports/plan.md",
+      "reports/references.bib"
     ]
   },
   "https://arxiv.org/abs/2607.22458": {
@@ -245,7 +303,8 @@
     "http_status": 200,
     "checked_at": "https://burnycoder.github.io/phylogenetic-geometry-of-tree-of-life-in-llms-mechanistic-interpretability/",
     "documents": [
-      "README.md"
+      "README.md",
+      "reports/reviews/2026-11-26-claim-sources.md"
     ]
   },
   "https://docs.astral.sh/uv/": {
@@ -266,6 +325,16 @@
       "Exact testing with random permutations"
     ]
   },
+  "https://doi.org/10.1016/0025-5564(81)90043-2": {
+    "http_status": 200,
+    "checked_at": "https://api.crossref.org/works/10.1016/0025-5564(81)90043-2",
+    "documents": [
+      "reports/references.bib"
+    ],
+    "registry_title": [
+      "Comparison of phylogenetic trees"
+    ]
+  },
   "https://doi.org/10.1038/nn.2303": {
     "http_status": 200,
     "checked_at": "https://api.crossref.org/works/10.1038/nn.2303",
@@ -277,6 +346,16 @@
     ],
     "registry_title": [
       "Circular analysis in systems neuroscience: the dangers of double dipping"
+    ]
+  },
+  "https://doi.org/10.1073/pnas.1423041112": {
+    "http_status": 200,
+    "checked_at": "https://api.crossref.org/works/10.1073/pnas.1423041112",
+    "documents": [
+      "reports/references.bib"
+    ],
+    "registry_title": [
+      "Synthesis of phylogeny and taxonomy into a comprehensive tree of life"
     ]
   },
   "https://doi.org/10.1073/pnas.1708274114": {
@@ -296,6 +375,7 @@
     "http_status": 200,
     "checked_at": "https://api.crossref.org/works/10.1086/284325",
     "documents": [
+      "reports/references.bib",
       "reports/reviews/2026-11-26-analysis-protocol.md",
       "reports/reviews/2026-11-26-claim-sources.md",
       "reports/reviews/2026-11-26-scientific-audit.md",
@@ -321,6 +401,7 @@
     "documents": [
       "reports/cards/species.md",
       "reports/literature-review.md",
+      "reports/references.bib",
       "reports/reviews/2026-11-26-claim-sources.md",
       "reports/reviews/2026-11-26-scientific-audit.md",
       "reports/state-of-the-art-review.md"
@@ -333,6 +414,7 @@
     "http_status": 200,
     "checked_at": "https://api.crossref.org/works/10.1093/oxfordjournals.molbev.a040454",
     "documents": [
+      "reports/references.bib",
       "reports/state-of-the-art-review.md"
     ],
     "registry_title": [
@@ -340,27 +422,32 @@
     ]
   },
   "https://doi.org/10.1093/sysbio/45.3.323": {
-    "initial_check": {
-      "http_status": 429,
-      "checked_at": "https://api.crossref.org/works/10.1093/sysbio/45.3.323",
-      "documents": [
-        "reports/reviews/2026-11-22-independent-audit.md",
-        "reports/reviews/2026-11-26-analysis-protocol.md"
-      ]
-    },
+    "http_status": 200,
+    "checked_at": "https://api.crossref.org/works/10.1093/sysbio/45.3.323",
     "documents": [
       "reports/reviews/2026-11-22-independent-audit.md",
       "reports/reviews/2026-11-26-analysis-protocol.md"
     ],
+    "registry_title": [
+      "The Triples Distance for Rooted Bifurcating Phylogenetic Trees"
+    ]
+  },
+  "https://doi.org/10.1093/sysbio/syu030": {
     "http_status": 200,
-    "checked_at": "https://api.openalex.org/works/https://doi.org/10.1093/sysbio/45.3.323",
-    "registry_title": "The Triples Distance for Rooted Bifurcating Phylogenetic Trees"
+    "checked_at": "https://api.crossref.org/works/10.1093/sysbio/syu030",
+    "documents": [
+      "reports/state-of-the-art-review.md"
+    ],
+    "registry_title": [
+      "A Generalized K Statistic for Estimating Phylogenetic Signal from Shape and Other High-Dimensional Multivariate Data"
+    ]
   },
   "https://doi.org/10.1111/2041-210X.12018": {
     "http_status": 200,
     "checked_at": "https://api.crossref.org/works/10.1111/2041-210X.12018",
     "documents": [
-      "reports/reviews/2026-11-22-independent-audit.md"
+      "reports/reviews/2026-11-22-independent-audit.md",
+      "reports/state-of-the-art-review.md"
     ],
     "registry_title": [
       "Dismantling the Mantel tests"
@@ -368,13 +455,12 @@
   },
   "https://doi.org/10.1111/j.0014-3820.2003.tb00285.x": {
     "http_status": 200,
-    "checked_at": "https://api.crossref.org/works/10.1111/j.0014-3820.2003.tb00285.x",
+    "checked_at": "https://api.crossref.org/v1/works/10.1111%2Fj.0014-3820.2003.tb00285.x/transform",
     "documents": [
       "reports/plan.md"
     ],
-    "registry_title": [
-      "TESTING FOR PHYLOGENETIC SIGNAL IN COMPARATIVE DATA: BEHAVIORAL TRAITS ARE MORE LABILE"
-    ]
+    "registry_title": "TESTING FOR PHYLOGENETIC SIGNAL IN COMPARATIVE DATA: BEHAVIORAL TRAITS ARE MORE LABILE",
+    "initial_http_status": 429
   },
   "https://doi.org/10.1111/j.1558-5646.2008.00519.x": {
     "http_status": 200,
@@ -397,28 +483,45 @@
     ]
   },
   "https://doi.org/10.1177/1948550617697177": {
-    "http_status": 200,
-    "checked_at": "https://api.crossref.org/works/10.1177/1948550617697177",
+    "initial_check": {
+      "http_status": 429,
+      "checked_at": "https://api.crossref.org/works/10.1177/1948550617697177",
+      "documents": [
+        "reports/reviews/2026-11-26-analysis-protocol.md",
+        "reports/reviews/2026-11-26-claim-sources.md",
+        "reports/reviews/2026-11-26-scientific-audit.md",
+        "reports/state-of-the-art-review.md"
+      ]
+    },
     "documents": [
       "reports/reviews/2026-11-26-analysis-protocol.md",
       "reports/reviews/2026-11-26-claim-sources.md",
       "reports/reviews/2026-11-26-scientific-audit.md",
       "reports/state-of-the-art-review.md"
     ],
-    "registry_title": [
-      "Equivalence Tests"
-    ]
+    "http_status": 200,
+    "checked_at": "https://api.openalex.org/works/https://doi.org/10.1177/1948550617697177",
+    "registry_title": "Equivalence Tests: A Practical Primer for t Tests, Correlations, and Meta-Analyses"
   },
   "https://doi.org/10.1186/s13015-020-00175-0": {
     "http_status": 200,
-    "checked_at": "https://api.crossref.org/works/10.1186/s13015-020-00175-0",
+    "checked_at": "https://api.crossref.org/v1/works/10.1186%2Fs13015-020-00175-0/transform",
     "documents": [
       "reports/reviews/2026-11-26-claim-sources.md",
       "reports/reviews/2026-11-26-scientific-audit.md",
       "reports/state-of-the-art-review.md"
     ],
+    "registry_title": "Reconstruction of time-consistent species trees",
+    "initial_http_status": 429
+  },
+  "https://doi.org/10.1890/13-1917.1": {
+    "http_status": 200,
+    "checked_at": "https://api.crossref.org/works/10.1890/13-1917.1",
+    "documents": [
+      "reports/references.bib"
+    ],
     "registry_title": [
-      "Reconstruction of time-consistent species trees"
+      "EltonTraits 1.0: Species\u2010level foraging attributes of the world's birds and mammals"
     ]
   },
   "https://doi.org/10.3368/jhr.50.2.317": {
@@ -445,6 +548,34 @@
       "reports/state-of-the-art-review.md"
     ]
   },
+  "https://github.com/FranxYao/PoincareProbe": {
+    "http_status": 200,
+    "checked_at": "https://github.com/FranxYao/PoincareProbe",
+    "documents": [
+      "reports/literature-review.md"
+    ]
+  },
+  "https://github.com/HazyResearch/hyperbolics": {
+    "http_status": 200,
+    "checked_at": "https://github.com/HazyResearch/hyperbolics",
+    "documents": [
+      "reports/literature-review.md"
+    ]
+  },
+  "https://github.com/JoshEngels/MultiDimensionalFeatures": {
+    "http_status": 200,
+    "checked_at": "https://github.com/JoshEngels/MultiDimensionalFeatures",
+    "documents": [
+      "reports/literature-review.md"
+    ]
+  },
+  "https://github.com/KihoPark/LLM_Categorical_Hierarchical_Representations": {
+    "http_status": 200,
+    "checked_at": "https://github.com/KihoPark/LLM_Categorical_Hierarchical_Representations",
+    "documents": [
+      "reports/literature-review.md"
+    ]
+  },
   "https://github.com/OpenTreeOfLife/germinator/wiki/Synthetic-tree-API-v3": {
     "http_status": 200,
     "checked_at": "https://github.com/OpenTreeOfLife/germinator/wiki/Synthetic-tree-API-v3",
@@ -457,12 +588,62 @@
       "reports/state-of-the-art-review.md"
     ]
   },
+  "https://github.com/OpenTreeOfLife/germinator/wiki/TNRS-API-v3": {
+    "http_status": 200,
+    "checked_at": "https://github.com/OpenTreeOfLife/germinator/wiki/TNRS-API-v3",
+    "documents": [
+      "reports/state-of-the-art-review.md"
+    ]
+  },
+  "https://github.com/OpenTreeOfLife/germinator/wiki/Taxonomy-API-v3": {
+    "http_status": 200,
+    "checked_at": "https://github.com/OpenTreeOfLife/germinator/wiki/Taxonomy-API-v3",
+    "documents": [
+      "reports/state-of-the-art-review.md"
+    ]
+  },
+  "https://github.com/alexandermodell/Representation-Manifolds": {
+    "http_status": 200,
+    "checked_at": "https://github.com/alexandermodell/Representation-Manifolds",
+    "documents": [
+      "reports/literature-review.md"
+    ]
+  },
   "https://github.com/alexgarciaduran/llm_internal_representations": {
     "http_status": 200,
     "checked_at": "https://github.com/alexgarciaduran/llm_internal_representations",
     "documents": [
       "reports/literature-review.md",
       "reports/plan.md"
+    ]
+  },
+  "https://github.com/alexgarciaduran/llm_internal_representations/tree/86c3f3737e79bb4b5cd2b6a229ba6f062151831d": {
+    "http_status": 200,
+    "checked_at": "https://github.com/alexgarciaduran/llm_internal_representations/tree/86c3f3737e79bb4b5cd2b6a229ba6f062151831d",
+    "documents": [
+      "README.md",
+      "reports/references.bib"
+    ]
+  },
+  "https://github.com/dkarkada/symmetry-stats-repgeom": {
+    "http_status": 200,
+    "checked_at": "https://github.com/dkarkada/symmetry-stats-repgeom",
+    "documents": [
+      "reports/literature-review.md"
+    ]
+  },
+  "https://github.com/ejmichaud/feature-geometry": {
+    "http_status": 200,
+    "checked_at": "https://github.com/ejmichaud/feature-geometry",
+    "documents": [
+      "reports/literature-review.md"
+    ]
+  },
+  "https://github.com/facebookresearch/poincare-embeddings": {
+    "http_status": 200,
+    "checked_at": "https://github.com/facebookresearch/poincare-embeddings",
+    "documents": [
+      "reports/literature-review.md"
     ]
   },
   "https://github.com/gradio-app/trackio": {
@@ -488,9 +669,24 @@
       "reports/reviews/2026-11-26-scientific-audit.md"
     ]
   },
+  "https://github.com/jadencutinha/phylotext-mammals/tree/354e3bf53d76bdafd7573815f61501b4a0c46503": {
+    "http_status": 200,
+    "checked_at": "https://github.com/jadencutinha/phylotext-mammals/tree/354e3bf53d76bdafd7573815f61501b4a0c46503",
+    "documents": [
+      "README.md",
+      "reports/references.bib"
+    ]
+  },
   "https://github.com/jake-yukich/evo2-mech-interp": {
     "http_status": 200,
     "checked_at": "https://github.com/jake-yukich/evo2-mech-interp",
+    "documents": [
+      "reports/literature-review.md"
+    ]
+  },
+  "https://github.com/jake-yukich/evo2-mech-interp/tree/cc485bf30943fa92b28a3acc933bc0c2f4aad557": {
+    "http_status": 200,
+    "checked_at": "https://github.com/jake-yukich/evo2-mech-interp/tree/cc485bf30943fa92b28a3acc933bc0c2f4aad557",
     "documents": [
       "reports/literature-review.md"
     ]
@@ -500,6 +696,13 @@
     "checked_at": "https://github.com/plotly/Kaleido",
     "documents": [
       "README.md"
+    ]
+  },
+  "https://github.com/wesg52/world-models": {
+    "http_status": 200,
+    "checked_at": "https://github.com/wesg52/world-models",
+    "documents": [
+      "reports/literature-review.md"
     ]
   },
   "https://huggingface.co/BurnyCoder/phylogeo-flat-probe-qwen3.5-2b": {
@@ -562,7 +765,8 @@
     "http_status": 200,
     "checked_at": "https://huggingface.co/Qwen/Qwen3.5-2B/tree/15852e8c16360a2fea060d615a32b45270f8a8fc",
     "documents": [
-      "reports/literature-review.md"
+      "reports/literature-review.md",
+      "reports/references.bib"
     ]
   },
   "https://huggingface.co/collections/BurnyCoder/phylogenetic-geometry-of-the-tree-of-life-in-llms-6afffc252e04f452d5e7d905": {
@@ -602,6 +806,13 @@
       "docs/pipeline.md"
     ]
   },
+  "https://iclr-blogposts.github.io/2025/blog/feature-geometry/": {
+    "http_status": 200,
+    "checked_at": "https://iclr-blogposts.github.io/2025/blog/feature-geometry/",
+    "documents": [
+      "reports/literature-review.md"
+    ]
+  },
   "https://infini-gram.readthedocs.io/en/latest/api.html": {
     "http_status": 200,
     "checked_at": "https://infini-gram.readthedocs.io/en/latest/api.html",
@@ -631,36 +842,34 @@
     ]
   },
   "https://pmc.ncbi.nlm.nih.gov/articles/PMC4010955/": {
-    "initial_check": {
-      "request_error": "ReadTimeout",
-      "documents": [
-        "reports/reviews/2026-11-26-claim-sources.md",
-        "reports/reviews/2026-11-26-scientific-audit.md",
-        "reports/state-of-the-art-review.md"
-      ]
-    },
+    "http_status": 200,
+    "checked_at": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=PMC4010955&format=json",
     "documents": [
       "reports/reviews/2026-11-26-claim-sources.md",
       "reports/reviews/2026-11-26-scientific-audit.md",
       "reports/state-of-the-art-review.md"
     ],
-    "http_status": 203,
-    "checked_at": "https://pubmed.ncbi.nlm.nih.gov/24530839/"
+    "registry_title": [
+      "Permutation inference for the general linear model."
+    ]
   },
   "https://pmc.ncbi.nlm.nih.gov/articles/PMC6405018/": {
-    "initial_check": {
-      "request_error": "ReadTimeout",
-      "documents": [
-        "reports/reviews/2026-11-26-analysis-protocol.md",
-        "reports/reviews/2026-11-26-scientific-audit.md"
-      ]
-    },
+    "http_status": 200,
+    "checked_at": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=PMC6405018&format=json",
     "documents": [
       "reports/reviews/2026-11-26-analysis-protocol.md",
       "reports/reviews/2026-11-26-scientific-audit.md"
     ],
-    "http_status": 203,
-    "checked_at": "https://pubmed.ncbi.nlm.nih.gov/30930620/"
+    "registry_title": [
+      "Exact testing with random permutations."
+    ]
+  },
+  "https://proceedings.mlr.press/v202/biderman23a.html": {
+    "http_status": 200,
+    "checked_at": "https://proceedings.mlr.press/v202/biderman23a.html",
+    "documents": [
+      "reports/references.bib"
+    ]
   },
   "https://proceedings.mlr.press/v80/sala18a.html": {
     "http_status": 200,
@@ -703,6 +912,13 @@
     "checked_at": "https://scikit.bio/",
     "documents": [
       "README.md"
+    ]
+  },
+  "https://scikit.bio/docs/latest/generated/skbio.stats.distance.mantel.html": {
+    "http_status": 200,
+    "checked_at": "https://scikit.bio/docs/latest/generated/skbio.stats.distance.mantel.html",
+    "documents": [
+      "reports/state-of-the-art-review.md"
     ]
   },
   "https://scipy.org/": {
@@ -769,6 +985,27 @@
       "README.md"
     ]
   },
+  "https://website-co6.pages.dev/writings/evo2/": {
+    "http_status": 200,
+    "checked_at": "https://website-co6.pages.dev/writings/evo2/",
+    "documents": [
+      "reports/literature-review.md"
+    ]
+  },
+  "https://www.goodfire.com/research/can-saes-capture-neural-geometry": {
+    "http_status": 200,
+    "checked_at": "https://www.goodfire.com/research/can-saes-capture-neural-geometry",
+    "documents": [
+      "reports/literature-review.md"
+    ]
+  },
+  "https://www.goodfire.com/research/manifold-steering": {
+    "http_status": 200,
+    "checked_at": "https://www.goodfire.com/research/manifold-steering",
+    "documents": [
+      "reports/literature-review.md"
+    ]
+  },
   "https://www.goodfire.com/research/neural-geometry": {
     "http_status": 200,
     "checked_at": "https://www.goodfire.com/research/neural-geometry",
@@ -776,7 +1013,8 @@
       "README.md",
       "reports/literature-review.md",
       "reports/plan.md",
-      "reports/preregistration.md"
+      "reports/preregistration.md",
+      "reports/references.bib"
     ]
   },
   "https://www.goodfire.com/research/phylogeny-manifold": {
@@ -789,6 +1027,7 @@
       "reports/literature-review.md",
       "reports/plan.md",
       "reports/preregistration.md",
+      "reports/references.bib",
       "reports/reviews/2026-11-26-claim-sources.md",
       "reports/reviews/2026-11-26-scientific-audit.md",
       "reports/state-of-the-art-review.md",
@@ -809,6 +1048,13 @@
     "checked_at": "https://www.lesswrong.com/posts/fmwk6qxrpW8d4jvbd/saes-usually-transfer-between-base-and-chat-models",
     "documents": [
       "reports/plan.md"
+    ]
+  },
+  "https://www.nature.com/articles/s41562-022-01316-8": {
+    "http_status": 200,
+    "checked_at": "https://www.nature.com/articles/s41562-022-01316-8",
+    "documents": [
+      "reports/literature-review.md"
     ]
   },
   "https://www.ncbi.nlm.nih.gov/taxonomy": {

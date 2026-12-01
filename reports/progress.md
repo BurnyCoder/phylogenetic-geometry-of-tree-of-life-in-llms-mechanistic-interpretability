@@ -1,5 +1,9 @@
 # Progress
 
+## 1 December 2026
+
+Compared the published manuscript, its source, and the repository with the last revision before the November audit. Restored the bibliography, the discovery and layer figures in the paper, the probe and name comparisons, and the original taxonomic-rank and checkpoint breakdowns. Checked the hyperbolicity description against the stage-2 call and its implementation. The fit archive supplied all experimental measurements. [Comparison record](reviews/2026-11-26-claim-sources.md#1-december-2026-comparison) · [Results](../results/RESULTS.md) · [Paper](paper.pdf)
+
 ## 26 November 2026
 
 The independent statistical replay is complete for the primary and secondary hypotheses, intervention marginals, held-out trait tests and scale series. Updated tables give the corrected decisions and the limits of the archive. The missing paired intervention predictions and historical fold outputs remain unresolved. [Scientific audit](reviews/2026-11-26-scientific-audit.md) · [Current decisions](../results/scientific-verification/decisions.json)

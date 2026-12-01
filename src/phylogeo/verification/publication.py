@@ -12,7 +12,9 @@ BLOB = BASE + "/blob/main/"
 REVIEW = "reports/reviews/2026-11-26-scientific-audit.md"
 NAMES = {MAIN: "Qwen3.5-2B", CONTROLS[0]: "Random Qwen", CONTROLS[1]: "Pythia-410m step 0",
          "char3": "Character trigrams", "token_count": "Name token count", "log_popularity": "Log sitelinks",
-         "input_embedding": "Input embeddings", "glove": "GloVe", "pythia410m": "Trained Pythia-410m"}
+         "input_embedding": "Input embeddings", "glove": "GloVe", "pythia410m": "Trained Pythia-410m",
+         "glove_known_names_only": "GloVe, covered names", "class_oracle": "Broad group only",
+         "rank_oracle": "Shared taxonomic ranks", "tree_oracle": "Reference topology"}
 SECONDARY = {"S1": "Global edge-count association", "S2": "Family/genus resolution within order",
              "S3": "Unique wrong spelling choice", "S4": "Unique wrong GloVe choice", "S5": "Age given rank and MRCA depth"}
 
@@ -94,6 +96,21 @@ def secondary_table(g, d, decisions):
                    prob(decisions["raw_p"][k]), prob(decisions["secondary_holm"][k])] for k in SECONDARY])
 
 
+def rank_profile_table(archived):
+    """Report each cell of the original all-triple rank profile, with its denominator."""
+    counts = archived["depth_counts"]
+    return table(["Representation", *[f"{rank} (n={n})" for rank, n in counts.items()]],
+                 [[NAMES.get(key, key), *[num(profile[rank]) if profile[rank] is not None else "—" for rank in counts]]
+                  for key, profile in archived["depth_profile"].items()])
+
+
+def group_table(archived):
+    """Marginal family-block intervals from the archived fixed-layer analysis."""
+    groups = sorted(archived["exploratory"]["per_stratum_ci95"].items(), key=lambda item: -item[1]["n_nodes"])
+    return table(["Group", "Decision nodes", "TA", "Family 95% CI"],
+                 [[name, row["n_nodes"], num(row["ta"]), interval(row["ci95"])] for name, row in groups])
+
+
 def primary_details(g, archived):
     """Show the component checks alongside the decision. Legacy-only estimates carry their scoring rule."""
     model_rows = [[NAMES[k], v["layer"], num(v["crossfit"]), prob(v["p"])] for k, v in g["models"].items()]
@@ -104,21 +121,36 @@ def primary_details(g, archived):
         comparison = item["comparison"] if label == "No shared character trigram" else item["comparisons"]
         subset_rows.append([label, item["triplets"], num(comparison[MAIN]["ta"]),
                             *[interval(comparison[k]["difference_ci"]) for k in CONTROLS]])
-    groups = archived["exploratory"]["per_stratum_ci95"]
-    group_rows = [[group, v["n_nodes"], num(v["ta"]), interval(v["ci95"])] for group, v in groups.items()]
-    other = {"pythia410m": "Trained Pythia-410m", "glove": "GloVe", "glove_known_names_only": "GloVe, covered names",
-             "class_oracle": "Broad group only", "rank_oracle": "Shared taxonomic ranks", "tree_oracle": "Reference topology"}
-    baseline_rows = [[label, num(archived["point_ta_within"][key])] for key, label in other.items()]
     correlations = archived["baselines_mantel_pathlen"]
+    baseline_rows = []
+    for key, ta in archived["point_ta_within"].items():
+        ci = archived["ci95_ta_within"].get(key)
+        network = archived["models"].get(key)
+        rho = network["mantel_pathlen_by_layer"][network["modal_layer"]] if network else correlations.get(key)
+        baseline_rows.append([NAMES.get(key, key), num(ta), interval(ci) if ci else "—", num(rho) if rho is not None else "—"])
+    nuisance = archived["exploratory"]["nuisance_discordant"]
+    model = archived["models"][MAIN]
+    reliability = model["noise_ceiling_by_layer"][model["modal_layer"]]
     return "\n\n".join([
         "Each network selects its own layer. The permutation p compares its maximum across layers with the null maxima.",
         table(["Network", "Modal layer", "Cross-fitted TA", "Layer-max p"], model_rows),
         "The paired intervals below resample families. S2 uses the family/genus condition. S2_broad includes all eligible within-order triples. The spelling-neutral row is exploratory.",
         table(["Subset", "Triples", "Qwen TA", "Δ vs random Qwen, 95% CI", "Δ vs Pythia step 0, 95% CI"], subset_rows),
         "Archived descriptive breakdown at the main model’s selected layer. Groups with few decision nodes can have wide intervals. These marginal family intervals have no multiplicity adjustment across groups.",
-        table(["Group", "Decision nodes", "TA", "Family 95% CI"], group_rows),
-        "Additional archived comparators, using the original fractional credit for tied minima. The tree oracle orders relatives by shared-ancestor depth.",
-        table(["Reference or baseline", "Within-group TA"], baseline_rows),
+        group_table(archived),
+        "Original comparator scores give fractional credit when the sister pair ties for the minimum. The main decision "
+        "table uses the registered tie rule. The last column is global Spearman correlation with edge-count path length. "
+        "Missing entries indicate quantities absent from the archive.",
+        table(["Original comparator", "Within-group TA", "Family 95% CI", "Global Spearman ρ"], baseline_rows),
+        "All sampled resolved triples, stratified by the deepest recorded taxonomic rank shared by all three species. "
+        "This diagnostic includes triples crossing the primary sampling groups and uses the original tie rule. "
+        "The counts expose how few family- and genus-level triples contribute.",
+        rank_profile_table(archived),
+        f"On {nuisance['n_triplets']:,} within-group triples where both token count and sitelinks excluded the sister "
+        f"pair from their nearest pairs under the original scoring, Qwen obtained TA {num(nuisance['ta_modal'])}. "
+        f"At layer {model['modal_layer']}, split-half template distance reliability was {num(reliability)} "
+        "(mean Spearman–Brown-corrected rank correlation between template halves). This measures repeatability across prompts. "
+        + src("Template calculation", "src/phylogeo/geometry.py"),
         f"Global edge-count Spearman correlation is {num(correlations['class_oracle'])} for a group-only distance and {num(correlations['log_popularity'])} for log sitelinks. Both can contribute to global agreement. "
         + evidence("geometry") + " " + src("Original breakdowns", "results/qwen35_2b/stage1b/results.json"),
     ])
@@ -180,10 +212,35 @@ def habitat_table(o):
 
 
 def scale_table():
-    rows = read_json(OUT / "scale.json")
-    return table(["Archived run", "Nominal parameters", "Cross-fitted TA", "Modal layer", "Layer-max p"],
-                 [[k, f"{r['nominal_params'] / 1e9:.2f}B", num(r["crossfit"]), r["layer"], prob(r["p"])]
-                  for k, r in rows.items()]) + "\n\n" + evidence("scale")
+    """Combine the replayed layer profiles with the original modal-layer edge-count correlations."""
+    replay = read_json(OUT / "scale.json")
+    archive = read_json(RESULTS_DIR / "stage5/summary.json")
+    original = {r["run"]: r for r in archive["runs"]}
+    references = ", ".join(f"{NAMES[k]} {num(v)}" for k, v in archive["reference_ta_within"].items())
+    final = sorted((k for k, r in replay.items() if r["step"] is None),
+                   key=lambda k: (original[k]["model_id"].split("/")[0], replay[k]["nominal_params"]))
+    trajectory = sorted((k for k, r in replay.items() if r["step"] is not None), key=lambda k: replay[k]["step"])
+    headers = ["Run", "Step", "Nominal size", "Blocks", "Peak TA", "Peak depth", "Cross-fit TA",
+               "Modal layer", "Max-T p", "Original ρ (layer)"]
+
+    def measurements(run):
+        r, recorded = replay[run], original[run]
+        profile = r["by_layer"]
+        peak = max(profile)
+        blocks = len(profile) - 1
+        return [run, "final" if r["step"] is None else r["step"], f"{r['nominal_params'] / 1e9:.2f}B",
+                blocks, num(peak), f"{profile.index(peak) / blocks:.2f}", num(r["crossfit"]), r["layer"],
+                prob(r["p"]), f"{recorded['mantel_pathlen_modal']:.3f} ({recorded['modal_layer']})"]
+
+    return "\n\n".join(["Final checkpoints", table(headers, [measurements(k) for k in final]),
+        "Pythia-1.4B training trajectory", table(headers, [measurements(k) for k in trajectory]),
+        "Peak depth is the first maximizing hidden-state index divided by the number of decoder blocks. The last column "
+        "gives the archived Spearman correlation with all-pairs tree path length at the indicated layer. "
+        "Nominal sizes are the run labels. Identical distance digests identify repeated measurements. "
+        + evidence("scale") + " " + src("Original checkpoint measurements", "results/stage5/summary.json"),
+        f"The stage-1b reference scores in the original scale figure were {references}. The untrained networks were "
+        "family-cross-fitted on the stage-1b split schedule. The spelling and GloVe readouts were fixed. All four "
+        "references use the archived fractional tie rule. " + src("Original scale figure", "results/stage5/scale.png")])
 
 
 def section_texts():
@@ -270,7 +327,7 @@ def section_texts():
         "Methods": (f"The frozen panel contains {n} species and {df_summary(g)}. For each template, we subtracted "
             "the mean last-name-token vector across species, averaged over templates, and measured cosine distance. "
             "A resolved triple has one sister pair whose common ancestor is strictly below the common ancestor of all "
-            "three. We sampled up to 200 resolved triples per decision node, restricted to one eligible stratum and three "
+            "three. We sampled up to 200 resolved triples per decision node, retaining triples from a single stratum other than the catch-all ‘other’, with three "
             "distinct final name words, then averaged node means. A unique correct minimum earns one point, a unique wrong "
             "minimum zero and a tied minimum one-third. The run originally divided credit among tied winning pairs. "
             "The max-T test permutes leaf assignments within strata identically across layers. Family cross-fitting selects "

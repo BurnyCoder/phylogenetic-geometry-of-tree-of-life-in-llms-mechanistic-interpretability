@@ -638,7 +638,7 @@
   "qwen35_08b": {
     "revision": "2fc06364715b967f1860aea9cf38778875588b17",
     "step": null,
-    "nominal_params": 850000000.0,
+    "nominal_params": 800000000.0,
     "crossfit": 0.431756586059781,
     "layer": 19,
     "p": 0.005,
@@ -675,7 +675,7 @@
   "qwen35_2b": {
     "revision": "15852e8c16360a2fea060d615a32b45270f8a8fc",
     "step": null,
-    "nominal_params": 2270000000.0,
+    "nominal_params": 2000000000.0,
     "crossfit": 0.4799538917296656,
     "layer": 6,
     "p": 0.005,

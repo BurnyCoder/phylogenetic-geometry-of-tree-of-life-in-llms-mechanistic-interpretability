@@ -196,7 +196,9 @@ def build_site(run: str = "qwen35_2b", *, reuse_media: bool = False) -> Path:
     body = f"""
 <h1>Phylogenetic geometry of the tree of life in an LLM</h1>
 <p class="muted">Libor "Burny" Burian · Qwen3.5-2B · 400 animal species · Open Tree of Life reference ·
-<a href="https://github.com/BurnyCoder/phylogenetic-geometry-of-tree-of-life-in-llms-mechanistic-interpretability">code &amp; paper</a> ·
+<a href="https://github.com/BurnyCoder/phylogenetic-geometry-of-tree-of-life-in-llms-mechanistic-interpretability">code</a> ·
+<a href="https://github.com/BurnyCoder/phylogenetic-geometry-of-tree-of-life-in-llms-mechanistic-interpretability/blob/main/reports/paper.pdf">paper</a> ·
+<a href="https://github.com/BurnyCoder/phylogenetic-geometry-of-tree-of-life-in-llms-mechanistic-interpretability/blob/main/reports/references.bib">bibliography</a> ·
 <a href="https://github.com/BurnyCoder/phylogenetic-geometry-of-tree-of-life-in-llms-mechanistic-interpretability/blob/main/reports/preregistration.md">preregistration</a></p>
 <p>Do the hidden states an LLM computes for animal names reflect the tree of life? Each species is represented by the
 residual-stream vector at the last token of its name, averaged over 8 prompts. The figures below compare that geometry

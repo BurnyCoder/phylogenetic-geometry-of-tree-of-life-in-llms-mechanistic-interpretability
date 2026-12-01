@@ -29,6 +29,8 @@ The primary decision survives the written tie rule with family blocks. The margi
   - S4: co-occurrence (GloVe)-discordant triplets;
   - S5: within-rank association with divergence time after adjustment for MRCA depth.
 
+The result table also gives the original rank profile for every network and baseline. There the rank is the deepest named rank shared by *all three* species. Those triples can span multiple broad groups. Family- and genus-level counts are small, so the profile gives the denominators alongside the scores. The H1 table instead restricts the triples to one group and uses the registered tie rule. [Rank profile and controls](../../../results/qwen35_2b/SUMMARY.md#stage-1b) · [Triplet scoring](../../../src/phylogeo/stats/triplets.py)
+
 ## Where the signal appears
 
 The family-block margin is smallest against untrained Pythia. Its own layer-max test gives evidence of within-group ordering even before pretraining. Random Qwen also has a selected-layer estimate above one-third, with a larger layer-max p-value. Per-stratum estimates are clearest for birds and mammals. Groups with few eligible nodes have correspondingly uncertain estimates. The full breakdown reports node counts, sampling intervals, and the rank and tree oracles. [Generated results](../../../results/qwen35_2b/SUMMARY.md#stage-1b)

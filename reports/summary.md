@@ -1,6 +1,6 @@
 # Summary of phylogenetic geometry in animal names
 
-Libor “Burny” Burian · 26 November 2026. On the frozen English-name panel, the main model resolves within-group triples above chance. Its advantage over both untrained networks depends on the resampling level. The evidence supports a geometric association. A phylogeny-specific causal interpretation remains unestablished. [Paper](paper.pdf) · [Independent reanalysis](reviews/2026-11-26-scientific-audit.md) · [Evidence files](../results/scientific-verification)
+Libor “Burny” Burian · 1 December 2026. On the frozen English-name panel, the main model resolves within-group triples above chance. Its advantage over both untrained networks depends on the resampling level. The evidence supports a geometric association. A phylogeny-specific causal interpretation remains unestablished. [Paper](paper.pdf) · [Independent reanalysis](reviews/2026-11-26-scientific-audit.md) · [Evidence files](../results/scientific-verification)
 
 ### What was tested
 
@@ -24,6 +24,8 @@ Qwen3.5-2B read English animal names in several sentence frames. We took the hid
 
 H1 uses the layer maximum. Secondary and habitat rows report Holm-adjusted p-values. Secondary effects are displayed at the H1 layer; their tests cover all layers. C-swap is bounded by the observed marginals. [Audit, evidence and interpretation](https://github.com/BurnyCoder/phylogenetic-geometry-of-tree-of-life-in-llms-mechanistic-interpretability/blob/main/reports/reviews/2026-11-26-scientific-audit.md)
 <!-- KEY-RESULTS:END -->
+
+The interactive figures and the technical appendix show how the trained model compares with random weights, a reference-tree simulation and simple name baselines. The empirical supplement reports the original rank counts, metric sweep and checkpoint measurements. [Experiments and definitions](experiments/experiments.md) · [Full results](../results/RESULTS.md) · [Manuscript](paper.pdf)
 
 ### What the comparisons tell us
 
