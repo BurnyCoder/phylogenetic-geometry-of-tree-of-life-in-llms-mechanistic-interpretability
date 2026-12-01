@@ -139,3 +139,70 @@ def test_stage1b_report_keeps_descriptive_tables_and_corrected_decisions():
     archived = read_json(RESULTS_DIR / MAIN / "stage1b/results.json")
     for group, values in archived["exploratory"]["per_stratum_ci95"].items():
         assert f"| {group} | {values['n_nodes']} |" in text
+
+
+def test_rank_profile_keeps_counts_and_all_recorded_comparators():
+    from phylogeo.config import RESULTS_DIR
+    from phylogeo.verification.publication import NAMES, rank_profile_table
+    from phylogeo.verification.statistics import MAIN, read_json
+
+    recorded = read_json(RESULTS_DIR / MAIN / "stage1b/results.json")
+    header, _, *rows = rank_profile_table(recorded).splitlines()
+    ranks = list(recorded["depth_counts"])
+    assert all(f"{rank} (n={recorded['depth_counts'][rank]})" in header for rank in ranks)
+    for (key, values), row in zip(recorded["depth_profile"].items(), rows, strict=True):
+        cells = [cell.strip() for cell in row.strip("|").split("|")]
+        assert cells == [NAMES[key], *[f"{values[rank]:.3f}" for rank in ranks]]
+
+
+def test_scale_table_preserves_checkpoint_order_and_measurements():
+    from phylogeo.config import RESULTS_DIR
+    from phylogeo.verification.publication import scale_table
+    from phylogeo.verification.statistics import OUT, read_json
+
+    replay = read_json(OUT / "scale.json")
+    archived = read_json(RESULTS_DIR / "stage5/summary.json")["runs"]
+    by_run = {record["run"]: record for record in archived}
+    rows = [line.strip("|").split(" | ") for line in scale_table().splitlines() if line.startswith("| ")
+            and line.split("|")[1].strip() in replay]
+    assert len(rows) == len(replay)
+    steps = []
+    for cells in rows:
+        run, step, size, blocks, peak, depth, crossfit, layer, _, archived_rho = [s.strip() for s in cells]
+        record = by_run[run]
+        assert replay[run]["nominal_params"] == record["params"]
+        assert size == f"{record['params'] / 1e9:.2f}B"
+        assert int(blocks) == record["n_layers"] == len(replay[run]["by_layer"]) - 1
+        assert peak == f"{max(replay[run]['by_layer']):.3f}"
+        assert float(depth) == round(replay[run]["by_layer"].index(max(replay[run]["by_layer"])) / int(blocks), 2)
+        assert crossfit == f"{replay[run]['crossfit']:.3f}" and int(layer) == replay[run]["layer"]
+        assert archived_rho == f"{record['mantel_pathlen_modal']:.3f} ({record['modal_layer']})"
+        if record["step"] is not None:
+            steps.append(int(step))
+    assert steps == sorted(r["step"] for r in archived if r["step"] is not None)
+
+
+def test_manuscript_keeps_unmeasured_probe_dimensions_distinct():
+    from phylogeo.config import RESULTS_DIR
+    from phylogeo.verification.manuscript_tables import readout_and_probes
+    from phylogeo.verification.statistics import MAIN, read_json
+
+    fits = read_json(RESULTS_DIR / MAIN / "stage4/results.json")["probe"]
+    grid = readout_and_probes().split("| Dimension | Angular | Euclidean | Poincaré |\n", 1)[1]
+    rows = [row.strip("|").split(" | ") for row in grid.splitlines() if row.startswith("| ")]
+    observed_dims = {int(key.split("_k")[1]) for key in fits if key.split("_k")[1].isdigit()}
+    assert [int(r[0]) for r in rows] == sorted(observed_dims)
+    for dimension, angular, euclid, poincare in rows:
+        for metric, cell in zip(("angular", "euclid", "poincare"), (angular, euclid, poincare), strict=True):
+            fit = fits.get(f"{metric}_k{int(dimension)}")
+            assert cell.strip() == ("—" if fit is None else f"{fit['test_test_pearson']:.3f}")
+
+
+def test_bibliography_urls_preserve_doi_parentheses():
+    from phylogeo.config import REPO_ROOT
+    from phylogeo.verification.sources import bibliography_urls
+
+    bibliography = (REPO_ROOT / "reports/references.bib").read_text(encoding="utf-8")
+    urls = bibliography_urls(bibliography)
+    assert len(set(urls)) == len([line for line in bibliography.splitlines() if line.startswith("@")])
+    assert "https://doi.org/10.1016/0025-5564(81)90043-2" in urls

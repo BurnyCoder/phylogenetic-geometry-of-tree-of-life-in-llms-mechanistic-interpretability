@@ -272,29 +272,55 @@ Archived descriptive breakdown at the main model’s selected layer. Groups with
 
 | Group | Decision nodes | TA | Family 95% CI |
 |---|---|---|---|
-| amphibians | 4 | 0.278 | [0.000, 1.000] |
-| arachnids | 3 | 0.124 | [0.000, 0.261] |
 | birds | 45 | 0.504 | [0.373, 0.623] |
-| cartilaginous fish | 4 | 0.600 | [0.000, 1.000] |
-| cnidarians | 1 | 0.440 | [0.000, 1.000] |
-| crustaceans | 3 | 0.640 | [0.068, 1.000] |
-| echinoderms | 4 | 0.571 | [0.000, 1.000] |
-| insects | 20 | 0.343 | [0.249, 0.542] |
 | mammals | 43 | 0.533 | [0.435, 0.645] |
-| molluscs | 8 | 0.368 | [0.125, 0.912] |
 | ray-finned fish | 29 | 0.467 | [0.311, 0.585] |
+| insects | 20 | 0.343 | [0.249, 0.542] |
 | reptiles | 10 | 0.514 | [0.316, 0.779] |
+| molluscs | 8 | 0.368 | [0.125, 0.912] |
+| amphibians | 4 | 0.278 | [0.000, 1.000] |
+| cartilaginous fish | 4 | 0.600 | [0.000, 1.000] |
+| echinoderms | 4 | 0.571 | [0.000, 1.000] |
+| arachnids | 3 | 0.124 | [0.000, 0.261] |
+| crustaceans | 3 | 0.640 | [0.068, 1.000] |
+| cnidarians | 1 | 0.440 | [0.000, 1.000] |
 
-Additional archived comparators, using the original fractional credit for tied minima. The tree oracle orders relatives by shared-ancestor depth.
+Original comparator scores give fractional credit when the sister pair ties for the minimum. The main decision table uses the registered tie rule. The last column is global Spearman correlation with edge-count path length. Missing entries indicate quantities absent from the archive.
 
-| Reference or baseline | Within-group TA |
-|---|---|
-| Trained Pythia-410m | 0.423 |
-| GloVe | 0.395 |
-| GloVe, covered names | 0.400 |
-| Broad group only | 0.333 |
-| Shared taxonomic ranks | 0.644 |
-| Reference topology | 1.000 |
+| Original comparator | Within-group TA | Family 95% CI | Global Spearman ρ |
+|---|---|---|---|
+| Qwen3.5-2B | 0.475 | [0.427, 0.535] | 0.362 |
+| Random Qwen | 0.382 | [0.345, 0.445] | 0.002 |
+| Pythia-410m step 0 | 0.402 | [0.354, 0.460] | -0.006 |
+| Trained Pythia-410m | 0.423 | [0.378, 0.500] | 0.230 |
+| Character trigrams | 0.332 | [0.296, 0.368] | 0.027 |
+| GloVe | 0.395 | [0.356, 0.454] | 0.137 |
+| Name token count | 0.383 | [0.326, 0.413] | -0.001 |
+| Log sitelinks | 0.365 | [0.300, 0.398] | 0.296 |
+| Broad group only | 0.333 | [0.333, 0.333] | 0.508 |
+| Shared taxonomic ranks | 0.644 | [0.617, 0.687] | 0.502 |
+| Reference topology | 1.000 | [1.000, 1.000] | 0.449 |
+| Input embeddings | 0.354 | [0.293, 0.396] | 0.035 |
+| GloVe, covered names | 0.400 | — | — |
+
+All sampled resolved triples, stratified by the deepest recorded taxonomic rank shared by all three species. This diagnostic includes triples crossing the primary sampling groups and uses the original tie rule. The counts expose how few family- and genus-level triples contribute.
+
+| Representation | none (n=1190) | phylum (n=3089) | class (n=8673) | order (n=4629) | family (n=42) | genus (n=3) |
+|---|---|---|---|---|---|---|
+| Qwen3.5-2B | 0.441 | 0.669 | 0.558 | 0.514 | 0.524 | 0.000 |
+| Random Qwen | 0.348 | 0.446 | 0.396 | 0.466 | 0.452 | 0.333 |
+| Pythia-410m step 0 | 0.354 | 0.557 | 0.451 | 0.481 | 0.476 | 0.000 |
+| Trained Pythia-410m | 0.466 | 0.607 | 0.493 | 0.487 | 0.500 | 0.000 |
+| Character trigrams | 0.365 | 0.494 | 0.443 | 0.467 | 0.401 | 0.000 |
+| GloVe | 0.388 | 0.556 | 0.466 | 0.537 | 0.381 | 0.333 |
+| Name token count | 0.342 | 0.331 | 0.387 | 0.374 | 0.393 | 0.333 |
+| Log sitelinks | 0.521 | 0.465 | 0.348 | 0.397 | 0.286 | 0.000 |
+| Broad group only | 0.580 | 0.579 | 0.333 | 0.333 | 0.333 | 0.333 |
+| Shared taxonomic ranks | 0.884 | 0.801 | 0.700 | 0.674 | 0.579 | 0.333 |
+| Reference topology | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 |
+| Input embeddings | 0.370 | 0.527 | 0.453 | 0.449 | 0.429 | 0.222 |
+
+On 3,858 within-group triples where both token count and sitelinks excluded the sister pair from their nearest pairs under the original scoring, Qwen obtained TA 0.392. At layer 6, split-half template distance reliability was 0.994 (mean Spearman–Brown-corrected rank correlation between template halves). This measures repeatability across prompts. [Template calculation](https://github.com/BurnyCoder/phylogenetic-geometry-of-tree-of-life-in-llms-mechanistic-interpretability/blob/main/src/phylogeo/geometry.py)
 
 Global edge-count Spearman correlation is 0.508 for a group-only distance and 0.296 for log sitelinks. Both can contribute to global agreement. [Frozen-data calculation](https://github.com/BurnyCoder/phylogenetic-geometry-of-tree-of-life-in-llms-mechanistic-interpretability/blob/main/results/scientific-verification/geometry.json) [Original breakdowns](https://github.com/BurnyCoder/phylogenetic-geometry-of-tree-of-life-in-llms-mechanistic-interpretability/blob/main/results/qwen35_2b/stage1b/results.json)
 
@@ -610,31 +636,40 @@ Qwen3.5-2B and comparators. The query in each broad group has the most Wikidata 
 
 ## Stage 5 — more models (scale and training dynamics)
 
-| Archived run | Nominal parameters | Cross-fitted TA | Modal layer | Layer-max p |
-|---|---|---|---|---|
-| pythia14b | 1.40B | 0.446 | 24 | 0.0050 |
-| pythia14b_step0 | 1.40B | 0.347 | 7 | 0.1800 |
-| pythia14b_step1 | 1.40B | 0.347 | 7 | 0.1800 |
-| pythia14b_step1000 | 1.40B | 0.385 | 24 | 0.0050 |
-| pythia14b_step143000 | 1.40B | 0.446 | 24 | 0.0050 |
-| pythia14b_step16000 | 1.40B | 0.415 | 9 | 0.0200 |
-| pythia14b_step3000 | 1.40B | 0.390 | 10 | 0.0200 |
-| pythia14b_step33000 | 1.40B | 0.436 | 16 | 0.0050 |
-| pythia14b_step512 | 1.40B | 0.337 | 3 | 0.3400 |
-| pythia14b_step64 | 1.40B | 0.340 | 8 | 0.1550 |
-| pythia14b_step66000 | 1.40B | 0.431 | 12 | 0.0050 |
-| pythia14b_step8 | 1.40B | 0.333 | 13 | 0.4650 |
-| pythia14b_step8000 | 1.40B | 0.387 | 10 | 0.0400 |
-| pythia160m | 0.16B | 0.373 | 2 | 0.0300 |
-| pythia1b | 1.00B | 0.419 | 12 | 0.0100 |
-| pythia28b | 2.80B | 0.470 | 18 | 0.0050 |
-| pythia410m | 0.41B | 0.416 | 17 | 0.0050 |
-| pythia70m | 0.07B | 0.379 | 4 | 0.0100 |
-| qwen35_08b | 0.85B | 0.432 | 19 | 0.0050 |
-| qwen35_2b | 2.27B | 0.480 | 6 | 0.0050 |
-| qwen3_17b | 1.70B | 0.465 | 9 | 0.0050 |
+Final checkpoints
 
-[Frozen-data calculation](https://github.com/BurnyCoder/phylogenetic-geometry-of-tree-of-life-in-llms-mechanistic-interpretability/blob/main/results/scientific-verification/scale.json)
+| Run | Step | Nominal size | Blocks | Peak TA | Peak depth | Cross-fit TA | Modal layer | Max-T p | Original ρ (layer) |
+|---|---|---|---|---|---|---|---|---|---|
+| pythia70m | final | 0.07B | 6 | 0.395 | 0.33 | 0.379 | 4 | 0.0100 | 0.062 (4) |
+| pythia160m | final | 0.16B | 12 | 0.394 | 0.17 | 0.373 | 2 | 0.0300 | 0.048 (2) |
+| pythia410m | final | 0.41B | 24 | 0.423 | 0.38 | 0.416 | 17 | 0.0050 | 0.312 (17) |
+| pythia1b | final | 1.00B | 16 | 0.412 | 0.50 | 0.419 | 12 | 0.0100 | 0.368 (12) |
+| pythia14b | final | 1.40B | 24 | 0.461 | 0.71 | 0.446 | 24 | 0.0050 | 0.376 (24) |
+| pythia28b | final | 2.80B | 32 | 0.474 | 0.53 | 0.470 | 18 | 0.0050 | 0.420 (18) |
+| qwen35_08b | final | 0.80B | 24 | 0.449 | 0.79 | 0.432 | 19 | 0.0050 | 0.347 (19) |
+| qwen3_17b | final | 1.70B | 28 | 0.475 | 0.29 | 0.465 | 9 | 0.0050 | 0.349 (9) |
+| qwen35_2b | final | 2.00B | 24 | 0.475 | 0.25 | 0.480 | 6 | 0.0050 | 0.362 (6) |
+
+Pythia-1.4B training trajectory
+
+| Run | Step | Nominal size | Blocks | Peak TA | Peak depth | Cross-fit TA | Modal layer | Max-T p | Original ρ (layer) |
+|---|---|---|---|---|---|---|---|---|---|
+| pythia14b_step0 | 0 | 1.40B | 24 | 0.374 | 0.92 | 0.347 | 7 | 0.1800 | -0.013 (7) |
+| pythia14b_step1 | 1 | 1.40B | 24 | 0.374 | 0.92 | 0.347 | 7 | 0.1800 | -0.013 (7) |
+| pythia14b_step8 | 8 | 1.40B | 24 | 0.359 | 0.92 | 0.333 | 13 | 0.4650 | -0.006 (13) |
+| pythia14b_step64 | 64 | 1.40B | 24 | 0.376 | 0.50 | 0.340 | 8 | 0.1550 | -0.001 (8) |
+| pythia14b_step512 | 512 | 1.40B | 24 | 0.362 | 0.21 | 0.337 | 3 | 0.3400 | 0.015 (3) |
+| pythia14b_step1000 | 1000 | 1.40B | 24 | 0.412 | 0.58 | 0.385 | 24 | 0.0050 | 0.046 (24) |
+| pythia14b_step3000 | 3000 | 1.40B | 24 | 0.395 | 0.42 | 0.390 | 10 | 0.0200 | 0.062 (10) |
+| pythia14b_step8000 | 8000 | 1.40B | 24 | 0.391 | 0.21 | 0.387 | 10 | 0.0400 | 0.158 (10) |
+| pythia14b_step16000 | 16000 | 1.40B | 24 | 0.401 | 0.38 | 0.415 | 9 | 0.0200 | 0.210 (9) |
+| pythia14b_step33000 | 33000 | 1.40B | 24 | 0.426 | 0.71 | 0.436 | 16 | 0.0050 | 0.327 (16) |
+| pythia14b_step66000 | 66000 | 1.40B | 24 | 0.444 | 0.38 | 0.431 | 12 | 0.0050 | 0.311 (12) |
+| pythia14b_step143000 | 143000 | 1.40B | 24 | 0.461 | 0.71 | 0.446 | 24 | 0.0050 | 0.376 (24) |
+
+Peak depth is the first maximizing hidden-state index divided by the number of decoder blocks. The last column gives the archived Spearman correlation with all-pairs tree path length at the indicated layer. Nominal sizes are the run labels. Identical distance digests identify repeated measurements. [Frozen-data calculation](https://github.com/BurnyCoder/phylogenetic-geometry-of-tree-of-life-in-llms-mechanistic-interpretability/blob/main/results/scientific-verification/scale.json) [Original checkpoint measurements](https://github.com/BurnyCoder/phylogenetic-geometry-of-tree-of-life-in-llms-mechanistic-interpretability/blob/main/results/stage5/summary.json)
+
+The stage-1b reference scores in the original scale figure were Random Qwen 0.354, Pythia-410m step 0 0.380, Character trigrams 0.332, GloVe 0.395. The untrained networks were family-cross-fitted on the stage-1b split schedule. The spelling and GloVe readouts were fixed. All four references use the archived fractional tie rule. [Original scale figure](https://github.com/BurnyCoder/phylogenetic-geometry-of-tree-of-life-in-llms-mechanistic-interpretability/blob/main/results/stage5/scale.png)
 
 <a id="exploratory-tests-bh-fdr-over-the-registered-family"></a>
 

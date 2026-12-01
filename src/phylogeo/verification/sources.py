@@ -24,8 +24,16 @@ AUDIT = "reports/reviews/2026-11-26-scientific-audit.md"
 ROOT = "results/scientific-verification/"
 
 
+def bibliography_urls(text):
+    """A BibTeX URL field can contain literal parentheses, as in older DOI suffixes."""
+    return re.findall(r"^\s*url\s*=\s*\{(https?://[^\s{}]+)\}", text, flags=re.MULTILINE | re.IGNORECASE)
+
+
 def sources_for(path):
     p = Path(path)
+    if p.suffix == ".bib":
+        return "Manuscript bibliography", ["reports/literature-review.md", "reports/paper.typ"], bibliography_urls(
+            (REPO_ROOT / path).read_text(encoding="utf-8"))
     if path.startswith("reports/reviews/") and "2026-11-26" not in path:
         return "Historical document, superseded conclusions", [AUDIT], []
     if "/audit/" in path or p.stem in ("audit", "test_audit"):
@@ -102,16 +110,17 @@ def original_observations():
 
 
 def check_web_sources():
-    """Check links in project Markdown. DOI registry metadata remains usable if a publisher blocks bots."""
+    """Check project Markdown and manuscript references, using DOI metadata when available."""
     import requests
     from .publication import BASE
 
-    documents = subprocess.check_output(["git", "ls-files", "-co", "--exclude-standard", "-z", "--", "*.md"],
+    documents = subprocess.check_output(["git", "ls-files", "-co", "--exclude-standard", "-z", "--", "*.md", "*.bib"],
                                         cwd=REPO_ROOT).decode().split("\0")
     urls = {}
     for path in sorted(set(filter(None, documents))):
         body = (REPO_ROOT / path).read_text(encoding="utf-8-sig")
-        for link in re.findall(r'https?://[^\s)>\]"#]+', body):
+        links = bibliography_urls(body) if path.endswith(".bib") else re.findall(r'https?://[^\s)>\]"#]+', body)
+        for link in links:
             link = link.rstrip(".,;`")
             host = urlsplit(link).hostname
             if not host or host in {"127.0.0.1", "localhost"} or link.startswith(BASE):
