@@ -762,6 +762,38 @@
       "https://huggingface.co/datasets/BurnyCoder/phylogenetic-geometry-activations"
     ]
   },
+  "reports/figures/poster.pdf": {
+    "role": "Generated conference poster",
+    "local": [
+      "results/scientific-verification/geometry.json",
+      "results/scientific-verification/decisions.json",
+      "results/qwen35_2b/examples/neighbors.json",
+      "results/qwen35_2b/stage4/results.json",
+      "data/FREEZE.json",
+      "reports/references.bib"
+    ],
+    "web": [
+      "https://doi.org/10.1186/s13015-020-00175-0",
+      "https://huggingface.co/datasets/BurnyCoder/phylogenetic-geometry-activations",
+      "https://neurips.cc/Conferences/2026/PosterInstructions"
+    ]
+  },
+  "reports/figures/poster.png": {
+    "role": "Generated conference poster",
+    "local": [
+      "results/scientific-verification/geometry.json",
+      "results/scientific-verification/decisions.json",
+      "results/qwen35_2b/examples/neighbors.json",
+      "results/qwen35_2b/stage4/results.json",
+      "data/FREEZE.json",
+      "reports/references.bib"
+    ],
+    "web": [
+      "https://doi.org/10.1186/s13015-020-00175-0",
+      "https://huggingface.co/datasets/BurnyCoder/phylogenetic-geometry-activations",
+      "https://neurips.cc/Conferences/2026/PosterInstructions"
+    ]
+  },
   "reports/figures/probe.png": {
     "role": "Archived exploratory measurement, simulation or implementation",
     "local": [
@@ -4228,6 +4260,22 @@
       "https://doi.org/10.1186/s13015-020-00175-0",
       "https://doi.org/10.1007/s11749-017-0571-1",
       "https://huggingface.co/datasets/BurnyCoder/phylogenetic-geometry-activations"
+    ]
+  },
+  "src/phylogeo/viz/poster.py": {
+    "role": "Generated conference poster",
+    "local": [
+      "results/scientific-verification/geometry.json",
+      "results/scientific-verification/decisions.json",
+      "results/qwen35_2b/examples/neighbors.json",
+      "results/qwen35_2b/stage4/results.json",
+      "data/FREEZE.json",
+      "reports/references.bib"
+    ],
+    "web": [
+      "https://doi.org/10.1186/s13015-020-00175-0",
+      "https://huggingface.co/datasets/BurnyCoder/phylogenetic-geometry-activations",
+      "https://neurips.cc/Conferences/2026/PosterInstructions"
     ]
   },
   "src/phylogeo/viz/viz_data.py": {

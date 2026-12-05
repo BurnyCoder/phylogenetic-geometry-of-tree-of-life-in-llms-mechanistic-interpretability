@@ -42,6 +42,12 @@ def sources_for(path):
         # viz/overview.py redraws the primary comparison, the ledger verdicts and one archived example output.
         return "Generated one-image study summary", [ROOT + "geometry.json", ROOT + "decisions.json",
                                                      ROOT + "outcomes.json", "results/qwen35_2b/examples/neighbors.json"], [TRIP, REP]
+    if p.stem == "poster":
+        # viz/poster.py reads the replayed statistics, the archived examples and ablations, and the frozen data.
+        return "Generated conference poster", [ROOT + "geometry.json", ROOT + "decisions.json",
+                                                "results/qwen35_2b/examples/neighbors.json",
+                                                "results/qwen35_2b/stage4/results.json", "data/FREEZE.json",
+                                                "reports/references.bib"], [TRIP, REP, "https://neurips.cc/Conferences/2026/PosterInstructions"]
     if p.name == "ablation_neighbors.json":
         return "Post-hoc output examples under the stage-4 readouts", ["src/phylogeo/examples.py",
                                                                        "results/qwen35_2b/stage1b/results.json"], [TREE, REP]
