@@ -1,5 +1,9 @@
 # Progress
 
+## 5 December 2026
+
+Restructured the README to the project's reporting format without removing content: highlights at a glance, a one-image overview, the architecture diagrams near the top, side-by-side tables for the method, controls, baselines and ablations with plain-language readings, concrete inputs and outputs against the reference tree, plain-language and expert summaries, and a run matrix read from `configs/`. Long figure captions are folded. Every new number is generated from `results/` by `report.py`, `publication.py` and `viz/overview.py`. A post-hoc `ablation_examples` phase added nearest-neighbour examples for the stage-4 readouts (descriptive; no decision changed). [README](../README.md) · [Ablation note](experiments/05-ablations-stage4/experiment.md#output-examples-under-each-ablation-post-hoc-5-december-2026)
+
 ## 1 December 2026
 
 Compared the published manuscript, its source, and the repository with the last revision before the November audit. Restored the bibliography, the discovery and layer figures in the paper, the probe and name comparisons, and the original taxonomic-rank and checkpoint breakdowns. Checked the hyperbolicity description against the stage-2 call and its implementation. The fit archive supplied all experimental measurements. [Comparison record](reviews/2026-11-26-claim-sources.md#1-december-2026-comparison) · [Results](../results/RESULTS.md) · [Paper](paper.pdf)
