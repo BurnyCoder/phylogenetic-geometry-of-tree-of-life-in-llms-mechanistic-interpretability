@@ -205,3 +205,36 @@ def test_shared_box_holds_the_trained_model_and_counts_what_it_hides():
     assert n_outside(untrained, lims[0]) >= 2
     assert np.isnan(_clip(untrained, lims[0])[-2:]).all()
     assert np.isclose(_lim_at(lims, 0.5), (lims[0] + lims[1]) / 2)
+
+
+def test_long_readme_captions_fold_while_figures_tables_and_verdicts_stay_visible():
+    """The technical captions go into <details>; GIFs, PNGs, verdicts and the per-group table stay outside."""
+    import plotly.graph_objects as go
+
+    from phylogeo.viz.figures import group_view_md, rec, within3d_md
+
+    panel = lambda t3, tf, fit: {"ta_3d": t3, "ta_full": tf, "fit_ratio": fit}
+    g = {"n_nodes": 43, "diff_ci95_3d": [0.031, 0.266], "diff_ci95_full": [-0.025, 0.291],
+         "panels": {"expected": panel(0.67, 0.876, 0.03), "m": panel(0.418, 0.533, 0.33), "c": panel(0.281, 0.398, 0.48)}}
+    g["panels"]["m"]["layers"] = {"coords": [[[0, 0, 0]]] * 25}
+    w3 = {"main": "m", "control": "c", "hidden_size": 2048, "n_boot": 1000, "layer": 6}
+    r = rec("within3d", "title", "mixed", "verdict", "Post hoc, descriptive. long caption", go.Figure())
+    r.update(within3d=w3, groups=[("mammals", g)], clear={"3d": ["mammals"], "full": []})
+    for md, visible in ((within3d_md(r), ("within3d_layers.gif", "within3d.gif", "| mammals (43) |", "verdict")),
+                        (group_view_md(rec("view_birds", "Birds", "example", "fit", "long caption", go.Figure())),
+                         ("view_birds.png", "fit"))):
+        head, rest = md.split("<details>", 1)
+        folded, tail = rest.split("</details>", 1)
+        assert "long caption" in folded and "<summary>" in folded
+        assert all(v in head + tail and v not in folded for v in visible)
+
+
+def test_overview_figure_is_a_wide_png_drawn_from_the_saved_results(tmp_path):
+    from PIL import Image
+
+    from phylogeo.viz.overview import overview_png
+
+    path = overview_png(tmp_path / "overview.png")
+    with Image.open(path) as im:
+        w, h = im.size
+    assert abs(w / h - 16 / 9) < 0.02 and w >= 1600

@@ -83,10 +83,95 @@ def headline():
         "observed marginals. " + src("Audit, evidence and interpretation", REVIEW) + "\n")
 
 
-def controls_table(g):
-    return table(["Representation", "TA", "Family 95% CI", "Paired Δ, families", "Paired Δ, orders"],
-                 [[NAMES[k], num(v["ta"]), interval(v["ci"]), interval(v["difference_ci"]) if k != MAIN else "—",
-                   interval(g["order"][k]["difference_ci"]) if k != MAIN else "—"] for k, v in g["family"].items()])
+# README roles of the primary comparison rows (method, untrained-network controls, name-statistic baselines).
+ROLES = {MAIN: "method (trained)", CONTROLS[0]: "control (untrained network)", CONTROLS[1]: "control (untrained network)",
+         "char3": "baseline (spelling)", "input_embedding": "baseline (input token embedding)",
+         "token_count": "baseline (name length)", "log_popularity": "baseline (popularity)"}
+# Plain-language gloss of each registered hypothesis (the question it asks, not its outcome).
+GLOSS = {"H1": "inside a broad group, are the two closest relatives of three animals placed closest?",
+         "S1": "across all pairs, does representation distance grow with tree distance?",
+         "S2": "inside an order, are family- and genus-level splits resolved?",
+         "S3": "does the model win on triples where spelling points to a wrong pair?",
+         "S4": "does it win where GloVe word co-occurrence points to a wrong pair?",
+         "S5": "does distance track divergence time beyond tree position?",
+         "C-abl": "does ablating the probe subspace lower the correct class word?",
+         "C-swap": "does swapping in another species' subspace make the model name the donor's class?",
+         "M1": "on held-out species, does a late axis separate marine from ground-foraging mammals?",
+         "M2": "does it separate aerial from ground-foraging mammals?",
+         "B1": "does the same axis track water foraging in held-out birds?",
+         "B2": "does it track aerial foraging in birds?"}
+
+
+def status_of(assessment):
+    """'positive' / 'negative' / 'open' from a ledger assessment ('Criterion met…', '…unmet…', '…unevaluable')."""
+    return "open" if "nevaluable" in assessment else "positive" if assessment.startswith("Criterion met") else "negative"
+
+
+def plain_comparison(family, order):
+    """Plain words for the trained model minus one comparator, from its paired family- and order-block 95% CIs.
+    An interval that contains zero leaves the sign undecided; it does not show equivalence."""
+    def sign(ci):
+        return 1 if ci[0] > 0 else -1 if ci[1] < 0 else 0
+    f, o = sign(family), sign(order)
+    word = {1: "better", -1: "worse"}
+    if f == o:
+        return f"{word[f]} at both block levels" if f else "inconclusive at both block levels"
+    if f and not o:
+        return f"{word[f]} with family blocks; inconclusive with order blocks"
+    if o and not f:
+        return f"{word[o]} with order blocks; inconclusive with family blocks"
+    return "opposite signs at the two block levels"
+
+
+def controls_table(g, plain=False):
+    """Primary comparison table. ``plain`` (README) adds each row's role and the plain-words reading of its two
+    paired intervals; the audit uses the default form."""
+    headers = ["Representation", "TA", "Family 95% CI", "Paired Δ, families", "Paired Δ, orders"]
+    rows = [[NAMES[k], num(v["ta"]), interval(v["ci"]), interval(v["difference_ci"]) if k != MAIN else "—",
+             interval(g["order"][k]["difference_ci"]) if k != MAIN else "—"] for k, v in g["family"].items()]
+    if not plain:
+        return table(headers, rows)
+    words = ["reference row" if k == MAIN else plain_comparison(v["difference_ci"], g["order"][k]["difference_ci"])
+             for k, v in g["family"].items()]
+    return table([headers[0], "Role", *headers[1:], "In plain words"],
+                 [[r[0], ROLES.get(k, "baseline"), *r[1:], w] for k, r, w in zip(g["family"], rows, words)])
+
+
+def highlights_md():
+    """README 'at a glance': every ledger row sorted into positive / negative / unresolved by its own assessment,
+    plus the control margins, the order-block check, the probe control and the binomial contrast."""
+    g, _, o, decisions = assemble()
+    model, family = g["models"][MAIN], g["family"]
+    good, bad, open_ = [], [], []
+    for key, label, estimate, p, assessment in decisions["hypotheses"]:
+        line = (f"**{key}** ({GLOSS[key]}) {estimate}" + (f", p {p}" if p != "—" else "") + f": {assessment}."
+                + (" Chance is 0.333." if key == "H1" else ""))
+        {"open": open_, "positive": good, "negative": bad}[status_of(assessment)].append(line)
+    others = [k for k in family if k != MAIN]
+    strongest = max(others, key=lambda k: family[k]["ta"])
+    margin = (f"**Margin over the required controls.** At layer {decisions['layer']}, TA {num(family[MAIN]['ta'])} "
+              f"(family-block 95% CI {interval(family[MAIN]['ci'])}); the smallest paired margin is {num(family[strongest]['difference'])} "
+              f"against {NAMES[strongest]} (family-block 95% CI {interval(family[strongest]['difference_ci'])}).")
+    (good if all(family[k]["difference_ci"][0] > 0 for k in others) else bad).append(margin)
+    fragile = [k for k in CONTROLS if g["order"][k]["difference_ci"][0] <= 0]
+    if fragile:
+        bad.append("**Not robust to resampling whole orders.** Paired order-block 95% CIs include zero against "
+                   + " and ".join(f"{NAMES[k]} {interval(g['order'][k]['difference_ci'])}" for k in fragile) + ".")
+    probe = o["exploratory"]["probe"]
+    real, blob = probe["model"]["test_test_pearson"][0], probe["class_blob"]["test_test_pearson"][0]
+    (bad if blob >= real else good).append(
+        f"**Flat-subspace probe (Goodfire-style).** Held-out r {num(real)} on the real activations and {num(blob)} on "
+        "a class-centroid-plus-noise input, so the probe alone cannot tell fine phylogeny from broad groups.")
+    binom = read_json(RESULTS_DIR / MAIN / "stage4/results.json")["variants"]["scientific binomials (genus-split triplets)"]
+    common, latin = binom["head_disjoint_common_names_modal"], binom["head_disjoint_binomial_modal"]
+    (bad if latin < common else good).append(
+        f"**Depends on the English common names.** On the same {binom['n_head_disjoint']:,} genus-split triples, "
+        f"scientific binomials score {num(latin)} and common names {num(common)} (fixed layer, descriptive).")
+    sections = [("✅ Positive", good), ("❌ Negative or not established", bad), ("◐ Unresolved", open_)]
+    return "\n\n".join(f"**{title}**\n\n" + "\n".join(f"- {line}" for line in lines) for title, lines in sections if lines) + (
+        "\n\nPositive and negative are read off each test's registered criterion; hypothesis p-values are as in the "
+        "ledger below (Holm-adjusted for secondary and habitat rows). "
+        + src("Audit and evidence", REVIEW) + " " + evidence("geometry") + "\n")
 
 
 def secondary_table(g, d, decisions):
@@ -167,6 +252,54 @@ def neighbor_examples(*, compact=False):
         cells = [neighbors[r][0] if compact else ", ".join(neighbors[r]) for r in representations]
         rows.append([query["name"], *cells])
     return table(["Query", *[labels[r] for r in representations]], rows)
+
+
+def ablation_examples():
+    """First neighbour of each rule-chosen query under the stage-4 readout ablations (post hoc file), next to the
+    reference tree's first neighbour from the archived examples."""
+    archived = read_json(RESULTS_DIR / MAIN / "examples/neighbors.json")
+    post = read_json(RESULTS_DIR / MAIN / "examples/ablation_neighbors.json")
+    tree = {q["name"]: q["neighbors"]["tree"][0] for q in archived["queries"]}
+    return table(["Query", "Reference tree", *post["representations"]],
+                 [[q["name"], tree[q["name"]], *[q["neighbors"][r][0] for r in post["representations"]]]
+                  for q in post["queries"]])
+
+
+def examples_md():
+    """README 'concrete inputs and outputs': the prompt frames (from prompts.py), the first neighbour of each query
+    under the model, controls and baselines against the reference tree, the ablation neighbours, the same-order
+    share of the 5 nearest neighbours, and (folded) the full neighbour table and every conflict item."""
+    from phylogeo.prompts import SCI_TEMPLATES, TEMPLATES
+    archived = read_json(RESULTS_DIR / MAIN / "examples/neighbors.json")
+    post = read_json(RESULTS_DIR / MAIN / "examples/ablation_neighbors.json")
+    o = read_json(OUT / "outcomes.json")
+    labels = {"tree": "Reference tree", **NAMES}
+    rates = archived["same_order_rate_5nn"]
+    frames = "\n".join(f"{i}. `{t}`" for i, t in enumerate(TEMPLATES, 1))
+    return "\n\n".join([
+        f"**Input.** Every species name goes into each of these {len(TEMPLATES)} sentence frames (one user turn of the "
+        "chat template for Qwen; raw text for Pythia). The scientific-name ablation drops the article, e.g. "
+        f"`{SCI_TEMPLATES[1]}` " + src("Prompt code", "src/phylogeo/prompts.py"),
+        frames,
+        "**Output.** For a neural network the readout is the hidden state at the last token of the name, centred per "
+        f"frame and averaged over frames, at that network's selected layer (layer {archived['layer']} for "
+        f"{NAMES[MAIN]}). Character trigrams and GloVe word vectors are computed from the name text alone. Below, each "
+        "query (the most-linked species of its broad group, chosen by that rule rather than by hand) is listed with its "
+        "nearest other species. The *Reference tree* column is the ground truth (deepest shared ancestor, then edge "
+        "count). " + src("Recorded neighbours", f"results/{MAIN}/examples/neighbors.json"),
+        neighbor_examples(compact=True),
+        "**Ablations (post hoc, descriptive).** First neighbour of the same queries when one choice of the readout "
+        f"changes, at the same layer {post['layer']}. The binomial column uses the same species in the same order, "
+        "shown by common name. " + src("Ablation neighbours", f"results/{MAIN}/examples/ablation_neighbors.json"),
+        ablation_examples(),
+        "Share of each species' 5 nearest neighbours that belong to its own taxonomic order, over all species "
+        "(descriptive, no interval):",
+        table([labels.get(k, k) for k in rates], [[num(v) for v in rates.values()]]),
+        "<details><summary>Full neighbour table: three nearest species per query under every representation</summary>\n\n"
+        + neighbor_details() + "\n\n</details>",
+        "<details><summary>All hand-picked conflict items: phylogeny versus folk or lexical similarity</summary>\n\n"
+        + conflict_table(o) + "\n\n" + conflict_items(o) + "\n\n</details>",
+    ]) + "\n"
 
 
 def neighbor_details():

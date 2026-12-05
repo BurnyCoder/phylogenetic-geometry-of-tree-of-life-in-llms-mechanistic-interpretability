@@ -4,7 +4,8 @@ Global context: the ``site`` phase
 1. builds the labelled interactive figures (``viz/figures.py``), embeds them as Plotly HTML cards with a
    verdict badge, and exports a PNG of each to ``reports/figures/viz/``;
 2. injects a gallery of those PNGs, each linking to its interactive card, near the top of README.md, and the
-   animated 3-D within-group view next to the H1 highlight (``WITHIN3D`` block);
+   animated 3-D within-group view next to the H1 highlight (``WITHIN3D`` block); redraws the one-image overview
+   (``viz/overview.py``) shown at the top of the README and of the site;
 3. adds a nearest-neighbour explorer for every species (data: ``results/<run>/viz/neighbors.json``);
 4. keeps the generated tables and the stage PNGs below (report.py's Markdown converted to HTML).
 Deployed by .github/workflows/pages.yml.
@@ -167,6 +168,9 @@ def build_site(run: str = "qwen35_2b", *, reuse_media: bool = False) -> Path:
         export_pngs(figs, PNG_DIR, changed)
     finally:
         kaleido.stop_sync_server()
+    from phylogeo.viz.overview import overview_png
+
+    overview = _copy(overview_png(REPO_ROOT / "reports" / "figures" / "overview.png"), SITE / "assets" / "overview")
     inject_block(REPO_ROOT / "README.md", readme_gallery_md(figs), tag="FIGURES")
     for r in figs:  # the within-group views also sit at the top of the README's visual summary
         if r["key"] == "within3d":
@@ -204,6 +208,7 @@ def build_site(run: str = "qwen35_2b", *, reuse_media: bool = False) -> Path:
 residual-stream vector at the last token of its name, averaged over 8 prompts. The figures below compare that geometry
 with the reference tree (ground truth), with untrained networks and with simple name statistics. Every chart is
 interactive (hover, zoom, click legend entries) and labelled with its verdict, computed from the results files.</p>
+<p><img src="{overview}" alt="The study in one image: the test, the pipeline, the primary comparison and the verdicts"></p>
 <h2>Independent reanalysis of archived observations</h2>
 <p>Triplet accuracy measures agreement with the sampled reference topology. The primary family-block criterion was met.
 The order-block interval against Pythia step 0 includes zero. A paired causal switch comparison remains unevaluable.

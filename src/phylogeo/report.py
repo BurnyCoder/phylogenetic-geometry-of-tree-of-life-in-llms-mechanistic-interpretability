@@ -589,6 +589,36 @@ def power_table() -> str:
 
 
 
+def run_matrix_md() -> str:
+    """README run matrix, read from ``configs/*.yaml``: each run's stated purpose (the file's first comment line),
+    model, pinned revision, weights and prompt format, so the table cannot drift from the configs."""
+    import yaml
+
+    from phylogeo.config import REPO_ROOT, load_config
+
+    rows = []
+    for path in sorted((REPO_ROOT / "configs").glob("*.yaml")):
+        text = path.read_text(encoding="utf-8")
+        purpose = text.splitlines()[0].lstrip("# ").strip()
+        cfg = load_config(path)
+        simulation = "model_id" not in (yaml.safe_load(text) or {})  # the power simulation runs no network
+        rev = cfg.revision or "default branch"
+        step = rev[4:] if rev.startswith("step") else None  # Pythia training checkpoints are revisions "step<N>"
+        weights = ("random init (seeded)" if cfg.random_init else "step-0 checkpoint (untrained)" if step == "0"
+                   else f"training checkpoint, step {step}" if step else "trained release")
+        rows.append([f"`{path.stem}`", purpose, "—" if simulation else cfg.model_id,
+                     "—" if simulation else (rev[:8] if len(rev) == 40 else rev), "—" if simulation else weights,
+                     "—" if simulation else ("chat template" if cfg.chat_template else "raw text"),
+                     ", ".join(cfg.extra.get("name_sets", [])) or "—"])
+    return ("| Run | Purpose | Model | Revision | Weights | Prompt format | Name sets |\n|---|---|---|---|---|---|---|\n"
+            + "\n".join("| " + " | ".join(r) + " |" for r in rows) + "\n\n"
+            "Every run is inference only (no LLM weights are trained); the only trained components are the small "
+            "stage-2 and stage-4 probes. Name sets are those listed in each config; the binomial ablation and the "
+            "habitat addendum add `species_sci` and `heldout_eco` to `qwen35_2b` with `--name-sets` (see How to run). "
+            "Planned order, GPU budget and what each stage computes: "
+            "[planned runs](reports/planned-runs.md). Generated from `configs/*.yaml`.\n")
+
+
 def write_results_md(runs: list[str], main: str = "qwen35_2b") -> Path:
     """Aggregate all generated tables into results/RESULTS.md."""
     parts = ["# Results\n", key_results_md(main), "\nAll stage-specific exploratory tables below retain their original scoring and test families unless explicitly identified as corrected.\n",
@@ -620,7 +650,14 @@ def write_results_md(runs: list[str], main: str = "qwen35_2b") -> Path:
 
     for doc in (REPO_ROOT / "README.md", REPO_ROOT / "reports" / "summary.md"):  # generated headline blocks
         inject_block(doc, key_results_md(main))
-    inject_block(REPO_ROOT / "README.md", controls_table(read_json(OUT / "geometry.json")) + "\n", tag="CONTROL-COMPARISONS")
+    from phylogeo.verification.manuscript_tables import ablation_table
+    from phylogeo.verification.publication import examples_md, highlights_md
+    readme = REPO_ROOT / "README.md"
+    inject_block(readme, controls_table(read_json(OUT / "geometry.json"), plain=True) + "\n", tag="CONTROL-COMPARISONS")
+    inject_block(readme, highlights_md(), tag="HIGHLIGHTS")
+    inject_block(readme, ablation_table(plain=True) + "\n", tag="ABLATIONS")
+    inject_block(readme, examples_md(), tag="EXAMPLES")
+    inject_block(readme, run_matrix_md(), tag="RUN-MATRIX")
     for run in runs:
         probe_bar_png(run)
     for run in runs:  # per-run summary next to the run's results (linked from experiment notes)

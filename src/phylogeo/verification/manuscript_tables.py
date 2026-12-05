@@ -23,14 +23,36 @@ def discovery_and_groups():
             + src("Group observations", f"results/{MAIN}/stage1b/results.json") + "\n\n" + group_table(original))
 
 
-def readout_and_probes():
-    """Keep the original probe fits distinct from the matched common/binomial comparison."""
+def ablation_table(plain=False):
+    """Stage-4 readout and preprocessing changes at the fixed common-name layer, then the matched common-name versus
+    binomial contrast. ``plain`` (README) adds the point difference from the main readout and its direction; these
+    archived scores have no interval, so the direction is descriptive."""
     stage4 = read_json(RESULTS_DIR / MAIN / "stage4/results.json")
     variants = stage4["variants"]
     name_key = "scientific binomials (genus-split triplets)"
     rows = [[name, num(v["ta_within_modal"]), num(v["ta_within_max"]), v["argmax_layer"]]
             for name, v in variants.items() if name != name_key]
+    headers = ["Readout or preprocessing", "Fixed-layer TA", "Peak TA", "Peak layer"]
+    if plain:
+        main = next(v for k, v in variants.items() if k.startswith("main"))["ta_within_modal"]
+        delta = {k: v["ta_within_modal"] - main for k, v in variants.items()}
+        rows = [[*r, f"{delta[r[0]]:+.3f}", "reference row" if r[0].startswith("main") else
+                 ("lower" if delta[r[0]] < 0 else "higher") + " than the main readout (point estimate)"] for r in rows]
+        headers += ["Δ vs main, fixed layer", "In plain words"]
     name = variants[name_key]
+    return "\n\n".join([
+        f"Changes to the common-name readout on the stage-1b panel. The fixed comparison uses layer {stage4['modal_layer']}. "
+        "The peak column selects the maximum over the same panel and is descriptive.",
+        table(headers, rows),
+        f"On a separate set of {name['n_head_disjoint']:,} genus-split triples with distinct common-name head nouns, "
+        f"common names scored {num(name['head_disjoint_common_names_modal'])} and binomials "
+        f"{num(name['head_disjoint_binomial_modal'])} at the same layer. "
+        + src("Matched contrasts", f"results/{MAIN}/stage4/results.json")])
+
+
+def readout_and_probes():
+    """Keep the original probe fits distinct from the matched common/binomial comparison."""
+    stage4 = read_json(RESULTS_DIR / MAIN / "stage4/results.json")
     sweep = stage4["probe"]
     metrics = ("angular", "euclid", "poincare")
     fits_by_dim = {}
@@ -50,13 +72,7 @@ def readout_and_probes():
         probe_rows.append([label, f"{mean:.3f} ± {sd:.3f}", num(fit["train_train_pearson"][0]),
                            num(fit["test_test_within_stratum_spearman"][0])])
     return "\n\n".join([
-        f"Changes to the common-name readout on the stage-1b panel. The fixed comparison uses layer {stage4['modal_layer']}. "
-        "The peak column selects the maximum over the same panel and is descriptive.",
-        table(["Readout or preprocessing", "Fixed-layer TA", "Peak TA", "Peak layer"], rows),
-        f"On a separate set of {name['n_head_disjoint']:,} genus-split triples with distinct common-name head nouns, "
-        f"common names scored {num(name['head_disjoint_common_names_modal'])} and binomials "
-        f"{num(name['head_disjoint_binomial_modal'])} at the same layer. "
-        + src("Matched contrasts", f"results/{MAIN}/stage4/results.json"),
+        ablation_table(),
         "For the main angular probe, the all-pair columns are Pearson correlations with edge-count path length. "
         "The last column averages held-out Spearman correlations computed separately within each eligible stratum. "
         "The ± value is the SD across the five original seed settings.",
