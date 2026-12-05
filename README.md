@@ -50,7 +50,7 @@ Positive and negative are read off each test's registered criterion; hypothesis 
 
 - **Novelty.** A within-group rooted-triplet test of English animal names against an induced phylogenetic topology. It adds spelling and popularity controls, held-out-family probe measurements, a held-out test of a discovery-axis prediction and interventions on coarse-class answers. Earlier work used masked mammal descriptions or organism names across kingdoms. [Details](#what-is-new)
 - **Features.** One command regenerates every table, figure, the website, the release cards and the paper from saved results. Interactive figures are on GitHub Pages, with a nearest-neighbour explorer for all 400 species. Probe training streams to a live dashboard, and activations and probe weights are on Hugging Face. [Details](#features-and-technologies)
-- **Technologies.** Python 3.12 with uv, PyTorch and Transformers, SciPy, scikit-bio, DendroPy, Plotly with Kaleido, matplotlib, Typst and trackio.
+- **Technologies.** Python 3.12 with uv, PyTorch and Transformers, SciPy, scikit-bio, DendroPy, Plotly with Kaleido, matplotlib, Typst and trackio. [Details](#features-and-technologies)
 
 ## The study in one picture
 
