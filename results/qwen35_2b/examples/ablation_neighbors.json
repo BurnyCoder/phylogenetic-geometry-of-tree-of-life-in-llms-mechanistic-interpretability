@@ -1,0 +1,416 @@
+{
+  "layer": 6,
+  "post_hoc": true,
+  "representations": [
+    "main (last token, per-template centering)",
+    "raw cosine (no centering)",
+    "mean over name tokens",
+    "raw text (no chat template)",
+    "scientific binomials"
+  ],
+  "queries": [
+    {
+      "name": "axolotl",
+      "stratum": "amphibians",
+      "neighbors": {
+        "main (last token, per-template centering)": [
+          "budgerigar",
+          "fire salamander",
+          "Indonesian coelacanth"
+        ],
+        "raw cosine (no centering)": [
+          "fire salamander",
+          "Japanese giant salamander",
+          "budgerigar"
+        ],
+        "mean over name tokens": [
+          "olm",
+          "zebrafish",
+          "Indonesian coelacanth"
+        ],
+        "raw text (no chat template)": [
+          "budgerigar",
+          "Indonesian coelacanth",
+          "marine iguana"
+        ],
+        "scientific binomials": [
+          "zebra shark",
+          "Gila monster",
+          "hummingbird hawk-moth"
+        ]
+      }
+    },
+    {
+      "name": "diving bell spider",
+      "stratum": "arachnids",
+      "neighbors": {
+        "main (last token, per-template centering)": [
+          "great raft spider",
+          "raft spider",
+          "Darwin's bark spider"
+        ],
+        "raw cosine (no centering)": [
+          "great raft spider",
+          "raft spider",
+          "Darwin's bark spider"
+        ],
+        "mean over name tokens": [
+          "great diving beetle",
+          "raft spider",
+          "great raft spider"
+        ],
+        "raw text (no chat template)": [
+          "great raft spider",
+          "raft spider",
+          "Darwin's bark spider"
+        ],
+        "scientific binomials": [
+          "common periwinkle",
+          "leather star",
+          "cane toad"
+        ]
+      }
+    },
+    {
+      "name": "common ostrich",
+      "stratum": "birds",
+      "neighbors": {
+        "main (last token, per-template centering)": [
+          "northern giraffe",
+          "common moorhen",
+          "greater flamingo"
+        ],
+        "raw cosine (no centering)": [
+          "northern giraffe",
+          "common moorhen",
+          "greater flamingo"
+        ],
+        "mean over name tokens": [
+          "common quail",
+          "common crane",
+          "common moorhen"
+        ],
+        "raw text (no chat template)": [
+          "northern giraffe",
+          "common moorhen",
+          "greater flamingo"
+        ],
+        "scientific binomials": [
+          "Bactrian camel",
+          "European hare",
+          "Atlantic herring"
+        ]
+      }
+    },
+    {
+      "name": "great white shark",
+      "stratum": "cartilaginous fish",
+      "neighbors": {
+        "main (last token, per-template centering)": [
+          "tiger shark",
+          "blue shark",
+          "frilled shark"
+        ],
+        "raw cosine (no centering)": [
+          "tiger shark",
+          "blue shark",
+          "frilled shark"
+        ],
+        "mean over name tokens": [
+          "great white pelican",
+          "tiger shark",
+          "great egret"
+        ],
+        "raw text (no chat template)": [
+          "tiger shark",
+          "blue shark",
+          "frilled shark"
+        ],
+        "scientific binomials": [
+          "bull shark",
+          "yellowfin tuna",
+          "Atlantic herring"
+        ]
+      }
+    },
+    {
+      "name": "Portuguese man o' war",
+      "stratum": "cnidarians",
+      "neighbors": {
+        "main (last token, per-template centering)": [
+          "lion's mane jellyfish",
+          "blue jellyfish",
+          "Nomura's jellyfish"
+        ],
+        "raw cosine (no centering)": [
+          "lion's mane jellyfish",
+          "California sea cucumber",
+          "blue jellyfish"
+        ],
+        "mean over name tokens": [
+          "crown-of-thorns starfish",
+          "john Dory",
+          "Bluntnose sixgill shark"
+        ],
+        "raw text (no chat template)": [
+          "lion's mane jellyfish",
+          "blue jellyfish",
+          "Nomura's jellyfish"
+        ],
+        "scientific binomials": [
+          "water buffalo",
+          "pea crab",
+          "spirula"
+        ]
+      }
+    },
+    {
+      "name": "coconut crab",
+      "stratum": "crustaceans",
+      "neighbors": {
+        "main (last token, per-template centering)": [
+          "Japanese spider crab",
+          "red king crab",
+          "Christmas Island red crab"
+        ],
+        "raw cosine (no centering)": [
+          "Japanese spider crab",
+          "red king crab",
+          "Christmas Island red crab"
+        ],
+        "mean over name tokens": [
+          "pea crab",
+          "Christmas Island red crab",
+          "velvet crab"
+        ],
+        "raw text (no chat template)": [
+          "Japanese spider crab",
+          "Christmas Island red crab",
+          "red king crab"
+        ],
+        "scientific binomials": [
+          "beautiful demoiselle",
+          "john Dory",
+          "coyote"
+        ]
+      }
+    },
+    {
+      "name": "crown-of-thorns starfish",
+      "stratum": "echinoderms",
+      "neighbors": {
+        "main (last token, per-template centering)": [
+          "common starfish",
+          "sunflower sea star",
+          "lion's mane jellyfish"
+        ],
+        "raw cosine (no centering)": [
+          "common starfish",
+          "sunflower sea star",
+          "lion's mane jellyfish"
+        ],
+        "mean over name tokens": [
+          "common starfish",
+          "Portuguese man o' war",
+          "three-spined stickleback"
+        ],
+        "raw text (no chat template)": [
+          "common starfish",
+          "sunflower sea star",
+          "lion's mane jellyfish"
+        ],
+        "scientific binomials": [
+          "brook lamprey",
+          "European seabass",
+          "European sea sturgeon"
+        ]
+      }
+    },
+    {
+      "name": "housefly",
+      "stratum": "insects",
+      "neighbors": {
+        "main (last token, per-template centering)": [
+          "stable fly",
+          "oriental cockroach",
+          "German cockroach"
+        ],
+        "raw cosine (no centering)": [
+          "oriental cockroach",
+          "stable fly",
+          "German cockroach"
+        ],
+        "mean over name tokens": [
+          "house mouse",
+          "house cricket",
+          "house sparrow"
+        ],
+        "raw text (no chat template)": [
+          "stable fly",
+          "oriental cockroach",
+          "German cockroach"
+        ],
+        "scientific binomials": [
+          "German cockroach",
+          "mealworm",
+          "common octopus"
+        ]
+      }
+    },
+    {
+      "name": "lion",
+      "stratum": "mammals",
+      "neighbors": {
+        "main (last token, per-template centering)": [
+          "wolf",
+          "cheetah",
+          "polar bear"
+        ],
+        "raw cosine (no centering)": [
+          "wolf",
+          "cheetah",
+          "brown bear"
+        ],
+        "mean over name tokens": [
+          "tiger shark",
+          "lion's mane jellyfish",
+          "wolf"
+        ],
+        "raw text (no chat template)": [
+          "wolf",
+          "cheetah",
+          "polar bear"
+        ],
+        "scientific binomials": [
+          "mountain zebra",
+          "wolf",
+          "wild horse"
+        ]
+      }
+    },
+    {
+      "name": "common octopus",
+      "stratum": "molluscs",
+      "neighbors": {
+        "main (last token, per-template centering)": [
+          "giant Pacific octopus",
+          "mimic octopus",
+          "European squid"
+        ],
+        "raw cosine (no centering)": [
+          "giant Pacific octopus",
+          "mimic octopus",
+          "common cuttlefish"
+        ],
+        "mean over name tokens": [
+          "common cuttlefish",
+          "mimic octopus",
+          "giant Pacific octopus"
+        ],
+        "raw text (no chat template)": [
+          "giant Pacific octopus",
+          "mimic octopus",
+          "European squid"
+        ],
+        "scientific binomials": [
+          "European squid",
+          "smooth newt",
+          "Spanish slug"
+        ]
+      }
+    },
+    {
+      "name": "sea lamprey",
+      "stratum": "other",
+      "neighbors": {
+        "main (last token, per-template centering)": [
+          "European river lamprey",
+          "brook lamprey",
+          "pouched lamprey"
+        ],
+        "raw cosine (no centering)": [
+          "European river lamprey",
+          "brook lamprey",
+          "pouched lamprey"
+        ],
+        "mean over name tokens": [
+          "European river lamprey",
+          "brook lamprey",
+          "Pacific hagfish"
+        ],
+        "raw text (no chat template)": [
+          "European river lamprey",
+          "brook lamprey",
+          "pouched lamprey"
+        ],
+        "scientific binomials": [
+          "blow lugworm",
+          "cane toad",
+          "European sea sturgeon"
+        ]
+      }
+    },
+    {
+      "name": "goldfish",
+      "stratum": "ray-finned fish",
+      "neighbors": {
+        "main (last token, per-template centering)": [
+          "zebrafish",
+          "siamese fighting fish",
+          "garfish"
+        ],
+        "raw cosine (no centering)": [
+          "zebrafish",
+          "garfish",
+          "siamese fighting fish"
+        ],
+        "mean over name tokens": [
+          "silverfish",
+          "milkfish",
+          "guppy"
+        ],
+        "raw text (no chat template)": [
+          "siamese fighting fish",
+          "zebrafish",
+          "garfish"
+        ],
+        "scientific binomials": [
+          "three-spined stickleback",
+          "common carp",
+          "Nile perch"
+        ]
+      }
+    },
+    {
+      "name": "Komodo dragon",
+      "stratum": "reptiles",
+      "neighbors": {
+        "main (last token, per-template centering)": [
+          "Gila monster",
+          "frilled lizard",
+          "marine iguana"
+        ],
+        "raw cosine (no centering)": [
+          "Gila monster",
+          "frilled lizard",
+          "marine iguana"
+        ],
+        "mean over name tokens": [
+          "Gila monster",
+          "koala",
+          "Gaboon viper"
+        ],
+        "raw text (no chat template)": [
+          "Gila monster",
+          "frilled lizard",
+          "marine iguana"
+        ],
+        "scientific binomials": [
+          "Indonesian coelacanth",
+          "American alligator",
+          "aye-aye"
+        ]
+      }
+    }
+  ]
+}

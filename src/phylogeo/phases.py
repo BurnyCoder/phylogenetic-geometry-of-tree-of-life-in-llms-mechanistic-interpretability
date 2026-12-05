@@ -346,6 +346,13 @@ def phase_examples(cfg: RunConfig) -> None:
     run_examples(cfg, load_species, layer_distances, act_dir, out_dir, write_json)
 
 
+def phase_ablation_examples(cfg: RunConfig) -> None:
+    """Post hoc: nearest neighbours of the same queries under the stage-4 readout ablations (CPU, saved activations)."""
+    from phylogeo.examples import run_ablation_examples
+
+    run_ablation_examples(cfg, load_species, layer_distances, act_dir, out_dir, write_json)
+
+
 def phase_release(cfg: RunConfig) -> None:
     """Train the all-species flat probe and write the Hugging Face release folder (DATA_DIR/release)."""
     from phylogeo.release import build_release
