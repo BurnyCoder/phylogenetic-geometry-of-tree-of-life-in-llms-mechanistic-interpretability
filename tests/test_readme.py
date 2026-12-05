@@ -2,7 +2,7 @@
 
 Global context: most of the README is regenerated from ``results/`` (``report.write_results_md`` and
 ``site.build_site`` fill the marked blocks). These checks fail if a hand edit drops a block marker, one of the
-animated GIFs, the overview or architecture figure, or an anchor that other documents link to.
+animated GIFs, the overview, poster or architecture figure, or an anchor that other documents link to.
 """
 
 import re
@@ -24,7 +24,8 @@ def test_every_generated_block_has_one_start_and_one_end_marker_in_order():
 
 def test_animations_and_diagrams_stay_in_the_readme():
     for path in ("reports/figures/viz/within3d_layers.gif", "reports/figures/viz/within3d.gif",
-                 "reports/figures/viz/pca3d.gif", "reports/figures/overview.png", "reports/figures/architecture.png"):
+                 "reports/figures/viz/pca3d.gif", "reports/figures/overview.png", "reports/figures/poster.png",
+                 "reports/figures/poster.pdf", "reports/figures/architecture.png"):
         assert path in README, path
         assert (REPO_ROOT / path).is_file(), path
     assert "```mermaid" in README  # graph-based architecture view

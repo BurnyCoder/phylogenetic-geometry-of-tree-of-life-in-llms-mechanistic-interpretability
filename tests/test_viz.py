@@ -238,3 +238,39 @@ def test_overview_figure_is_a_wide_png_drawn_from_the_saved_results(tmp_path):
     with Image.open(path) as im:
         w, h = im.size
     assert abs(w / h - 16 / 9) < 0.02 and w >= 1600
+
+
+def test_poster_is_a_neurips_landscape_sheet_in_png_and_pdf(tmp_path):
+    """NeurIPS 2026 main-conference posters are 140 cm wide by 90 cm high, landscape
+    (https://neurips.cc/Conferences/2026/PosterInstructions); the PDF page must have exactly that size."""
+    import re
+
+    from PIL import Image
+
+    from phylogeo.viz.poster import poster
+
+    png, pdf = poster(tmp_path / "poster.png", tmp_path / "poster.pdf")
+    with Image.open(png) as im:
+        w, h = im.size
+    assert abs(w / h - 140 / 90) < 0.01 and w >= 2500
+    box = re.search(rb"/MediaBox \[\s*0 0 ([\d.]+) ([\d.]+)\s*\]", pdf.read_bytes())
+    width_cm, height_cm = (float(v) / 72 * 2.54 for v in box.groups())
+    assert abs(width_cm - 140) < 0.1 and abs(height_cm - 90) < 0.1
+
+
+def test_poster_output_table_marks_a_first_neighbour_that_is_a_close_relative_in_the_tree():
+    """A cell is marked when that representation's first neighbour is among the query's three nearest relatives in
+    the reference tree; every archived query appears, so no example is hand-picked."""
+    import json
+
+    from phylogeo.config import RESULTS_DIR
+    from phylogeo.viz.poster import REPS, neighbour_rows
+
+    queries = json.loads((RESULTS_DIR / "qwen35_2b/examples/neighbors.json").read_text(encoding="utf-8"))["queries"]
+    rows = neighbour_rows()
+    assert [r[0][0] for r in rows] == [q["name"] for q in queries]
+    for q, row in zip(queries, rows):
+        nb = q["neighbors"]
+        assert row[1] == (nb["tree"][0], False)
+        for (name, close), rep in zip(row[2:], REPS):
+            assert name == nb[rep][0] and close == (nb[rep][0] in nb["tree"][:3])

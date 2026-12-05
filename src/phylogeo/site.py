@@ -5,7 +5,8 @@ Global context: the ``site`` phase
    verdict badge, and exports a PNG of each to ``reports/figures/viz/``;
 2. injects a gallery of those PNGs, each linking to its interactive card, near the top of README.md, and the
    animated 3-D within-group view next to the H1 highlight (``WITHIN3D`` block); redraws the one-image overview
-   (``viz/overview.py``) shown at the top of the README and of the site;
+   (``viz/overview.py``) shown at the top of the README and of the site, and the conference poster
+   (``viz/poster.py``, PNG and print-size PDF) shown in the README and linked from the site;
 3. adds a nearest-neighbour explorer for every species (data: ``results/<run>/viz/neighbors.json``);
 4. keeps the generated tables and the stage PNGs below (report.py's Markdown converted to HTML).
 Deployed by .github/workflows/pages.yml.
@@ -169,8 +170,10 @@ def build_site(run: str = "qwen35_2b", *, reuse_media: bool = False) -> Path:
     finally:
         kaleido.stop_sync_server()
     from phylogeo.viz.overview import overview_png
+    from phylogeo.viz.poster import poster
 
     overview = _copy(overview_png(REPO_ROOT / "reports" / "figures" / "overview.png"), SITE / "assets" / "overview")
+    poster(REPO_ROOT / "reports" / "figures" / "poster.png", REPO_ROOT / "reports" / "figures" / "poster.pdf")
     inject_block(REPO_ROOT / "README.md", readme_gallery_md(figs), tag="FIGURES")
     for r in figs:  # the within-group views also sit at the top of the README's visual summary
         if r["key"] == "within3d":
@@ -202,6 +205,7 @@ def build_site(run: str = "qwen35_2b", *, reuse_media: bool = False) -> Path:
 <p class="muted">Libor "Burny" Burian · Qwen3.5-2B · 400 animal species · Open Tree of Life reference ·
 <a href="https://github.com/BurnyCoder/phylogenetic-geometry-of-tree-of-life-in-llms-mechanistic-interpretability">code</a> ·
 <a href="https://github.com/BurnyCoder/phylogenetic-geometry-of-tree-of-life-in-llms-mechanistic-interpretability/blob/main/reports/paper.pdf">paper</a> ·
+<a href="https://github.com/BurnyCoder/phylogenetic-geometry-of-tree-of-life-in-llms-mechanistic-interpretability/blob/main/reports/figures/poster.pdf">poster</a> ·
 <a href="https://github.com/BurnyCoder/phylogenetic-geometry-of-tree-of-life-in-llms-mechanistic-interpretability/blob/main/reports/references.bib">bibliography</a> ·
 <a href="https://github.com/BurnyCoder/phylogenetic-geometry-of-tree-of-life-in-llms-mechanistic-interpretability/blob/main/reports/preregistration.md">preregistration</a></p>
 <p>Do the hidden states an LLM computes for animal names reflect the tree of life? Each species is represented by the
