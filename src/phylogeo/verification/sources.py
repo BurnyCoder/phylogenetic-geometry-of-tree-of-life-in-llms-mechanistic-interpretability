@@ -38,6 +38,13 @@ def sources_for(path):
         return "Historical document, superseded conclusions", [AUDIT], []
     if "/audit/" in path or p.stem in ("audit", "test_audit"):
         return "Previous audit, excluded from evidentiary inputs", [AUDIT], []
+    if p.stem == "overview":
+        # viz/overview.py redraws the primary comparison, the ledger verdicts and one archived example output.
+        return "Generated one-image study summary", [ROOT + "geometry.json", ROOT + "decisions.json",
+                                                     ROOT + "outcomes.json", "results/qwen35_2b/examples/neighbors.json"], [TRIP, REP]
+    if p.name == "ablation_neighbors.json":
+        return "Post-hoc output examples under the stage-4 readouts", ["src/phylogeo/examples.py",
+                                                                       "results/qwen35_2b/stage1b/results.json"], [TREE, REP]
     if path.startswith("site/assets/"):
         stage = p.parent.name
         prefix = "results/stage5/" if stage == "stage5" else f"results/qwen35_2b/{stage}/"

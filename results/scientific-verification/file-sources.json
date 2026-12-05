@@ -749,6 +749,19 @@
       "https://huggingface.co/datasets/BurnyCoder/phylogenetic-geometry-activations"
     ]
   },
+  "reports/figures/overview.png": {
+    "role": "Generated one-image study summary",
+    "local": [
+      "results/scientific-verification/geometry.json",
+      "results/scientific-verification/decisions.json",
+      "results/scientific-verification/outcomes.json",
+      "results/qwen35_2b/examples/neighbors.json"
+    ],
+    "web": [
+      "https://doi.org/10.1186/s13015-020-00175-0",
+      "https://huggingface.co/datasets/BurnyCoder/phylogenetic-geometry-activations"
+    ]
+  },
   "reports/figures/probe.png": {
     "role": "Archived exploratory measurement, simulation or implementation",
     "local": [
@@ -1989,6 +2002,17 @@
       "https://doi.org/10.1086/284325"
     ]
   },
+  "results/qwen35_2b/examples/ablation_neighbors.json": {
+    "role": "Post-hoc output examples under the stage-4 readouts",
+    "local": [
+      "src/phylogeo/examples.py",
+      "results/qwen35_2b/stage1b/results.json"
+    ],
+    "web": [
+      "https://github.com/OpenTreeOfLife/germinator/wiki/Synthetic-tree-API-v3",
+      "https://huggingface.co/datasets/BurnyCoder/phylogenetic-geometry-activations"
+    ]
+  },
   "results/qwen35_2b/examples/neighbors.json": {
     "role": "Research report, frozen statistic or publication mirror",
     "local": [
@@ -3204,6 +3228,19 @@
     ],
     "web": []
   },
+  "site/assets/overview/overview.png": {
+    "role": "Generated one-image study summary",
+    "local": [
+      "results/scientific-verification/geometry.json",
+      "results/scientific-verification/decisions.json",
+      "results/scientific-verification/outcomes.json",
+      "results/qwen35_2b/examples/neighbors.json"
+    ],
+    "web": [
+      "https://doi.org/10.1186/s13015-020-00175-0",
+      "https://huggingface.co/datasets/BurnyCoder/phylogenetic-geometry-activations"
+    ]
+  },
   "site/assets/stage1a/calib_days_layer12_pc12.png": {
     "role": "Historical graphic mirrored on the site",
     "local": [
@@ -4156,6 +4193,19 @@
       "https://huggingface.co/datasets/BurnyCoder/phylogenetic-geometry-activations"
     ]
   },
+  "src/phylogeo/viz/overview.py": {
+    "role": "Generated one-image study summary",
+    "local": [
+      "results/scientific-verification/geometry.json",
+      "results/scientific-verification/decisions.json",
+      "results/scientific-verification/outcomes.json",
+      "results/qwen35_2b/examples/neighbors.json"
+    ],
+    "web": [
+      "https://doi.org/10.1186/s13015-020-00175-0",
+      "https://huggingface.co/datasets/BurnyCoder/phylogenetic-geometry-activations"
+    ]
+  },
   "src/phylogeo/viz/pca.py": {
     "role": "Tree geometry, exploratory display or statistical implementation",
     "local": [
@@ -4243,6 +4293,17 @@
       "https://arxiv.org/abs/2106.02997"
     ]
   },
+  "tests/test_examples.py": {
+    "role": "Implementation, regression check or operating instructions",
+    "local": [
+      "docs/pipeline.md",
+      "uv.lock",
+      "reports/reviews/2026-11-26-scientific-audit.md"
+    ],
+    "web": [
+      "https://huggingface.co/datasets/BurnyCoder/phylogenetic-geometry-activations"
+    ]
+  },
   "tests/test_geometry_pca.py": {
     "role": "Tree geometry, exploratory display or statistical implementation",
     "local": [
@@ -4268,6 +4329,17 @@
     ]
   },
   "tests/test_prompts_extract.py": {
+    "role": "Implementation, regression check or operating instructions",
+    "local": [
+      "docs/pipeline.md",
+      "uv.lock",
+      "reports/reviews/2026-11-26-scientific-audit.md"
+    ],
+    "web": [
+      "https://huggingface.co/datasets/BurnyCoder/phylogenetic-geometry-activations"
+    ]
+  },
+  "tests/test_readme.py": {
     "role": "Implementation, regression check or operating instructions",
     "local": [
       "docs/pipeline.md",
