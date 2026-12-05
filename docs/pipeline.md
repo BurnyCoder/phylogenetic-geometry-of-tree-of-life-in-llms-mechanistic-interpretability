@@ -60,7 +60,7 @@ uv run --frozen python -m phylogeo.verification
 | `audit` | `audit.py` | stored activations, results JSON (no forward passes) | `results/<run>/audit/results.json` (independent re-derivations and stress tests) |
 | `report` | `report.py` | results JSON, `configs/*.yaml` | `results/RESULTS.md`, `results/<run>/SUMMARY.md`, README blocks (`HIGHLIGHTS`, `KEY-RESULTS`, `CONTROL-COMPARISONS`, `ABLATIONS`, `EXAMPLES`, `RUN-MATRIX`) and the summary block |
 | `viz_data` | `viz/viz_data.py` | activations (CPU) | `results/<run>/viz/` (tree-ordered distance percentiles, 2-D PCA incl. the Brownian-tree expectation, nearest neighbours, layer-aligned 3-D PCA for the animated view) |
-| `site` | `site.py`, `viz/figures.py`, `viz/overview.py` | results, `results/<run>/viz/` | `site/` (deployed by `.github/workflows/pages.yml`), `reports/figures/viz/*.png`, `reports/figures/overview.png`, README blocks `BIRDS3D`, `WITHIN3D`, `FIGURES` |
+| `site` | `site.py`, `viz/figures.py`, `viz/overview.py`, `viz/poster.py` | results, `results/<run>/viz/` | `site/` (deployed by `.github/workflows/pages.yml`), `reports/figures/viz/*.png`, `reports/figures/overview.png`, `reports/figures/poster.png` and `poster.pdf` (140 cm × 90 cm), README blocks `BIRDS3D`, `WITHIN3D`, `FIGURES` |
 | `paper` | `paper.py` | results, `typst` | `reports/paper.typ`, `reports/paper.pdf` |
 
 ## Activation arrays
@@ -85,4 +85,4 @@ uv run --frozen python -m phylogeo.verification
 ## Reproducibility notes
 - **Batch size 1.** Batched bf16 forward passes differ from unbatched ones by up to 2.5% in hidden-state norm for this hybrid-attention model (preregistration deviation 7; [learnings](../reports/experiments/learnings.md)).
 - **One GPU job at a time on Windows.** Two GPU processes can exhaust the commit limit (OS error 1455). Background jobs are chained.
-- **Generated numbers only.** Every number in `results/RESULTS.md`, the README's generated blocks and overview figure, `reports/summary.md` and the paper is produced by `report`, `site` or `paper` from the JSON files. Hand-written README text carries design constants (species count, templates, layers) but no measured result. `tests/test_readme.py` fails if a generated block, an animation or a linked anchor goes missing.
+- **Generated numbers only.** Every number in `results/RESULTS.md`, the README's generated blocks, overview figure and poster, `reports/summary.md` and the paper is produced by `report`, `site` or `paper` from the JSON files. Hand-written README text carries design constants (species count, templates, layers) but no measured result. `tests/test_readme.py` fails if a generated block, an animation or a linked anchor goes missing.
