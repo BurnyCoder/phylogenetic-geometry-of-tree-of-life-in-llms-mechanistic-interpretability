@@ -55,6 +55,43 @@ def verdict_lines() -> list[tuple[str, str]]:
     ]
 
 
+def draw_triple(ax, names: tuple[tuple[str, str], str], fs: float, lw: float = 2, y_tip: float = 0.40,
+                y_pair: float = 0.62, y_root: float = 0.80) -> None:
+    """Rooted-triple schematic in axes coordinates: the sister pair joins at ``y_pair``, the outgroup at ``y_root``.
+    Shared by the overview and the poster (``viz/poster.py``)."""
+    (a, b), c = names
+    tips = {a: 0.18, b: 0.42, c: 0.80}
+    for name, x in tips.items():
+        ax.text(x, y_tip, name, ha="center", va="top", fontsize=fs, color=INK)
+    line, top = dict(color=INK2, lw=lw), y_tip + 0.05
+    ax.plot([tips[a], tips[a], tips[b], tips[b]], [top, y_pair, y_pair, top], **line)  # sister pair
+    mid = (tips[a] + tips[b]) / 2
+    ax.plot([mid, mid, tips[c], tips[c]], [y_pair, y_root, y_root, top], **line)  # outgroup joins higher up
+
+
+def draw_forest(ax, family: dict, fs: float, ms: float = 9, lw: float = 3) -> None:
+    """Triplet accuracy (dot) and family-block 95% CI (bar) of the model and every required control, with the chance
+    line; blue = this model, gray = untrained networks, orange = name statistics (the interactive figures' palette)."""
+    from phylogeo.verification.publication import NAMES, num
+    from phylogeo.verification.statistics import CONTROLS, MAIN
+
+    keys = list(family)[::-1]
+    for y, k in enumerate(keys):
+        col = BLUE if k == MAIN else GRAY if k in CONTROLS else ORANGE
+        lo, hi = family[k]["ci"]
+        ax.plot([lo, hi], [y, y], color=col, lw=lw, solid_capstyle="round")
+        ax.plot(family[k]["ta"], y, "o", color=col, ms=ms, mec="white", mew=ms / 7.5)
+        ax.text(hi + 0.006, y, num(family[k]["ta"]), va="center", fontsize=fs * 0.91, color=INK2)
+    ax.set_ylim(-0.6, len(keys) - 0.2)
+    ax.axvline(1 / 3, color=MUTED, ls="--", lw=lw * 0.4)
+    ax.text(1 / 3, len(keys) - 0.45, " chance 1/3", fontsize=fs * 0.87, color=MUTED, va="center")
+    ax.set_yticks(range(len(keys)), [NAMES[k] for k in keys], fontsize=fs)
+    ax.set_xlabel("triplet accuracy within groups (dot) with family-block 95% CI", fontsize=fs * 0.96)
+    ax.tick_params(axis="x", labelsize=fs * 0.87)
+    ax.spines[["top", "right", "left"]].set_visible(False)
+    ax.tick_params(axis="y", length=0)
+
+
 def overview_png(path: Path) -> Path:
     """Four panels: the test, the pipeline, the primary comparison with its intervals, and the verdicts."""
     import json
@@ -66,7 +103,7 @@ def overview_png(path: Path) -> Path:
     from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
 
     from phylogeo.prompts import TEMPLATES
-    from phylogeo.verification.publication import NAMES, num
+    from phylogeo.verification.publication import NAMES
     from phylogeo.verification.statistics import CONTROLS, MAIN, OUT, read_json
 
     g = read_json(OUT / "geometry.json")
@@ -74,7 +111,8 @@ def overview_png(path: Path) -> Path:
     n_species = g["frozen"]["species"]["n_rows"]
     examples = json.loads((RESULTS_DIR / MAIN / "examples/neighbors.json").read_text(encoding="utf-8"))
     lion = next(q for q in examples["queries"] if q["name"] == "lion")["neighbors"]
-    (a, b), c = example_triple()
+    triple = example_triple()
+    (a, b), c = triple
 
     fig = plt.figure(figsize=(16, 9), dpi=120, facecolor="white")
     fig.text(0.03, 0.94, "Do language models arrange animals along the tree of life?", fontsize=25, weight="bold",
@@ -92,13 +130,7 @@ def overview_png(path: Path) -> Path:
 
     # 1. The test: a rooted triple drawn from the reference tree.
     ax = panel([0.03, 0.50, 0.36, 0.34], "1  The test")
-    tips = {a: 0.18, b: 0.42, c: 0.80}
-    for name, x in tips.items():
-        ax.text(x, 0.40, name, ha="center", va="top", fontsize=13, color=INK)
-    lw = dict(color=INK2, lw=2)
-    ax.plot([tips[a], tips[a], tips[b], tips[b]], [0.45, 0.62, 0.62, 0.45], **lw)  # sister pair
-    mid = (tips[a] + tips[b]) / 2
-    ax.plot([mid, mid, tips[c], tips[c]], [0.62, 0.80, 0.80, 0.45], **lw)  # outgroup joins higher up
+    draw_triple(ax, triple, fs=13)
     ax.text(0.0, 0.20, f"Three animals from one broad group. Correct when the two closest relatives\n"
             f"({a}, {b}) are nearest in the model's hidden space. Chance is 1/3.", fontsize=11.5, color=INK2, va="top")
 
@@ -118,21 +150,7 @@ def overview_png(path: Path) -> Path:
                                          color=MUTED, lw=1.2))
 
     # 3. Primary comparison: triplet accuracy with family-block intervals.
-    ax = fig.add_axes([0.58, 0.46, 0.39, 0.30])
-    keys = list(family)[::-1]
-    colours = [BLUE if k == MAIN else GRAY if k in CONTROLS else ORANGE for k in keys]
-    for y, (k, col) in enumerate(zip(keys, colours)):
-        lo, hi = family[k]["ci"]
-        ax.plot([lo, hi], [y, y], color=col, lw=3, solid_capstyle="round")
-        ax.plot(family[k]["ta"], y, "o", color=col, ms=9, mec="white", mew=1.2)
-        ax.text(hi + 0.006, y, num(family[k]["ta"]), va="center", fontsize=10.5, color=INK2)
-    ax.set_ylim(-0.6, len(keys) - 0.2)
-    ax.axvline(1 / 3, color=MUTED, ls="--", lw=1.2)
-    ax.text(1 / 3, len(keys) - 0.45, " chance 1/3", fontsize=10, color=MUTED, va="center")
-    ax.set_yticks(range(len(keys)), [NAMES[k] for k in keys], fontsize=11.5)
-    ax.set_xlabel("triplet accuracy within groups (dot) with family-block 95% CI", fontsize=11)
-    ax.spines[["top", "right", "left"]].set_visible(False)
-    ax.tick_params(axis="y", length=0)
+    draw_forest(fig.add_axes([0.58, 0.46, 0.39, 0.30]), family, fs=11.5)
     fig.text(0.42, 0.84, f"3  Result at layer {layer}", fontsize=15, weight="bold", color=INK, va="top")
     fig.text(0.42, 0.805, "blue: this model · gray: untrained networks · orange: name statistics", fontsize=10.5,
              color=INK2, va="top")
