@@ -256,6 +256,7 @@ def test_poster_is_a_neurips_landscape_sheet_in_png_and_pdf(tmp_path):
     box = re.search(rb"/MediaBox \[\s*0 0 ([\d.]+) ([\d.]+)\s*\]", pdf.read_bytes())
     width_cm, height_cm = (float(v) / 72 * 2.54 for v in box.groups())
     assert abs(width_cm - 140) < 0.1 and abs(height_cm - 90) < 0.1
+    assert b"/CreationDate" not in pdf.read_bytes()  # no timestamp, so an unchanged re-render leaves git clean
 
 
 def test_poster_output_table_marks_a_first_neighbour_that_is_a_close_relative_in_the_tree():
