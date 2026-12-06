@@ -414,6 +414,8 @@ def poster(png: Path, pdf: Path) -> tuple[Path, Path]:
     png.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(png, dpi=60, facecolor="white")
     with matplotlib.rc_context({"pdf.fonttype": 42}):  # embed TrueType fonts, not Type 3, for print shops
-        fig.savefig(pdf, facecolor="white")
+        # CreationDate=None omits the timestamp (matplotlib backend_pdf: "Values of None will omit the key"), so a
+        # re-render with unchanged results writes identical bytes. https://matplotlib.org/stable/api/backend_pdf_api.html
+        fig.savefig(pdf, facecolor="white", metadata={"CreationDate": None})
     plt.close(fig)
     return png, pdf
